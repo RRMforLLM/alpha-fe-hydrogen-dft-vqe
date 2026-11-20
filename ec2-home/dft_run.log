@@ -1,0 +1,501 @@
+nohup: ignoring input
+#INFO: **** input file is /home/ubuntu/run_pyscf_baseline.py ****
+from ase.io import read
+from pyscf.pbc import gto, dft, scf
+
+# 1. Cargar geometría
+gb = read('sigma3_gb_H.xyz')
+atom_list = [[atom.symbol, atom.position] for atom in gb]
+
+# 2. Configurar celda periódica
+cell = gto.Cell()
+cell.a = gb.get_cell()
+cell.atom = atom_list
+cell.basis = 'def2-svp'
+cell.spin = 1
+cell.verbose = 4
+cell.max_memory = 28000  # Asigna memoria para la generación de tensores GDF
+cell.build()
+
+# 3. DFT No Restringido (UKS) con ajuste de densidad gaussiana (GDF)
+mf = dft.UKS(cell).density_fit()
+mf.xc = 'pbe'
+
+# 4. Estabilizadores de convergencia metálica
+mf = scf.addons.smearing_(mf, sigma=0.01, method='fermi')
+mf.level_shift = 0.2
+mf.diis_space = 12
+mf.max_cycle = 100
+mf.max_memory = 28000
+mf.conv_tol = 1e-5
+
+print("Iniciando cálculo UKS con Fermi smearing...")
+energy = mf.kernel()
+
+print(f"\nEnergía UKS convergida: {energy} Hartree")
+#INFO: ******************** input file end ********************
+
+
+System: uname_result(system='Linux', node='ip-172-31-3-242', release='6.17.0-1017-aws', version='#17~24.04.1-Ubuntu SMP Tue May 26 21:30:32 UTC 2026', machine='x86_64')  Threads 16
+Python 3.12.15 | packaged by Anaconda, Inc. | (main, Oct  1 2026, 20:20:25) [GCC 14.3.0]
+numpy 2.5.4  scipy 1.18.0  h5py 3.16.0
+Date: Sun Oct 18 14:40:39 2026
+PySCF version 2.14.0
+PySCF path  /home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/pyscf
+
+[CONFIG] conf_file None
+[INPUT] verbose = 4
+[INPUT] num. atoms = 13
+[INPUT] num. electrons = 313
+[INPUT] charge = 0
+[INPUT] spin (= nelec alpha-beta = 2S) = 1
+[INPUT] symmetry False subgroup None
+[INPUT] Mole.unit = angstrom
+[INPUT] Symbol           X                Y                Z      unit          X                Y                Z       unit  Magmom
+[INPUT]  1 Fe     0.000000000000   0.000000000000   5.000000000000 AA    0.000000000000   0.000000000000   9.448630622825 Bohr   0.0
+[INPUT]  2 Fe     2.029396460000   1.298006340000   5.611886060000 AA    3.835003507562   2.452876490549  10.604927695664 Bohr   0.0
+[INPUT]  3 Fe     0.000000000000   2.596012680000   6.223772110000 AA    0.000000000000   4.905752981098  11.761224749606 Bohr   0.0
+[INPUT]  4 Fe    -2.029396460000   3.894019020000   6.835658170000 AA   -3.835003507562   7.358629471647  12.917521822446 Bohr   0.0
+[INPUT]  5 Fe     0.000000000000   0.432668780000   7.447544220000 AA    0.000000000000   0.817625496850  14.073818876388 Bohr   0.0
+[INPUT]  6 Fe     2.029396460000   1.730675120000   8.059430280000 AA    3.835003507562   3.270501987399  15.230115949227 Bohr   0.0
+[INPUT]  7 Fe     0.000000000000   0.000000000000  12.290533150000 AA    0.000000000000   0.000000000000  23.225741578388 Bohr   0.0
+[INPUT]  8 Fe     2.029396460000   1.298006340000  11.678647100000 AA    3.835003507562   2.452876490549  22.069444524446 Bohr   0.0
+[INPUT]  9 Fe     0.000000000000   2.596012680000  11.066761040000 AA    0.000000000000   4.905752981098  20.913147451607 Bohr   0.0
+[INPUT] 10 Fe    -2.029396460000   3.894019020000  10.454874990000 AA   -3.835003507562   7.358629471647  19.756850397665 Bohr   0.0
+[INPUT] 11 Fe     0.000000000000   0.432668780000   9.842988930000 AA    0.000000000000   0.817625496850  18.600553324826 Bohr   0.0
+[INPUT] 12 Fe     2.029396460000   1.730675120000   9.231102870000 AA    3.835003507562   3.270501987399  17.444256251987 Bohr   0.0
+[INPUT] 13 H      0.338232740000   1.658563660000   8.645266580000 AA    0.639167244961   3.134231077556  16.337186110055 Bohr   0.0
+
+nuclear repulsion = 4350.1119684357
+number of shells = 135
+number of NR pGTOs = 883
+number of NR cGTOs = 377
+basis = def2-svp
+ecp = {}
+CPU time:         1.87
+lattice vectors  a1 [7.670007023, 0.000000000, 0.000000000]
+                 a2 [-7.670007023, 8.993880454, 0.000000000]
+                 a3 [0.000000000, -0.000000000, 32.674372207]
+dimension = 3
+low_dim_ft_type = None
+Cell volume = 2253.98
+rcut = 36.87197164347069 (nimgs = [7 5 2])
+precision = 1e-08
+pseudo = None
+ke_cutoff = 3931538.30180182
+    = [ 6849 10553 29167] mesh (2108117754999 PWs)
+Iniciando cálculo UKS con Fermi smearing...
+
+
+******** <class 'pyscf.scf.smearing.SmearingUKS'> ********
+method = SmearingUKS
+initial guess = minao
+damping factor = 0
+level_shift factor = 0.2
+DIIS = <class 'pyscf.scf.diis.CDIIS'>
+diis_start_cycle = 1
+diis_space = 12
+diis_damp = 0
+SCF conv_tol = 1e-05
+SCF conv_tol_grad = None
+SCF max_cycles = 100
+direct_scf = True
+direct_scf_tol = 1e-13
+chkfile to save SCF result = /tmp/tmps6unv3_w
+max_memory 28000 MB (current use 108 MB)
+******** PBC SCF flags ********
+kpt = [0. 0. 0.]
+Exchange divergence treatment (exxdiv) = ewald
+    madelung (= occupied orbital energy shift) = -0.028364568450842453
+    Total energy shift due to Ewald probe charge = -1/2 * Nelec*madelung = 4.43905496256
+Smearing method = fermi
+DF object = <pyscf.pbc.df.df.GDF object at 0x7163188392b0>
+number of electrons per cell  alpha = 157 beta = 156
+XC functionals = pbe
+small_rho_cutoff = 0
+radial grids: 
+    Treutler-Ahlrichs [JCP 102, 346 (1995); DOI:10.1063/1.469408] (M4) radial grids
+    
+becke partition: Becke, JCP 88, 2547 (1988); DOI:10.1063/1.454033
+pruning grids: <function nwchem_prune at 0x716314996ca0>
+grids dens level: 3
+symmetrized grids: False
+atomic radii adjust function: <function treutler_atomic_radii_adjust at 0x716314996c00>
+Set gradient conv threshold to 0.00316228
+
+
+******** <class 'pyscf.pbc.df.rsdf_builder._RSNucBuilder'> ********
+mesh = [17 23 63] (24633 PWs)
+ke_cutoff = 17.094640586648545
+omega = 0.5059811126514276
+exclude_d_aux = False
+exclude_dd_block = True
+j2c_eig_always = False
+has_long_range = True
+tot grids = 259784
+cell vol = 2253.98034  sum(weights) = 2275.03672
+nelec by numeric integration = [156.9999962  155.99999622]
+
+
+******** <class 'pyscf.pbc.df.df.GDF'> ********
+auxbasis = None
+exp_to_discard = None
+_cderi_to_save = /tmp/tmpg4b3065x
+len(kpts) = 1
+Drop 0 primitive fitting functions
+make aux basis, num shells = 702, num cGTOs = 3186
+auxcell.rcut 20.813130795047822
+
+
+******** <class 'pyscf.pbc.df.rsdf_builder._RSGDFBuilder'> ********
+mesh = [ 9 13 31] (3627 PWs)
+ke_cutoff = 4.160042382482687
+omega = 0.24574099609759129
+exclude_d_aux = True
+exclude_dd_block = True
+j2c_eig_always = False
+has_long_range = True
+init E= -15154.8872452618
+
+WARN: 1 small eigenvectors of overlap matrix removed because of linear dependency between AOs.
+
+
+/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/pyscf/pbc/gto/cell.py:128: UserWarning: Function cell.dumps drops attribute a because it is not JSON-serializable
+  warnings.warn(msg)
+    sigma = 0.01  Optimized mu = 0.768956389902  entropy = 9.20850163537
+nelec by numeric integration = [156.65352334 156.36442309]
+    Total E(T) = -15089.7268708891  Free energy = -15089.8189559055  E0 = -15089.7729133973
+cycle= 1 E= -15089.7268708891  delta_E= 65.2  |g|=   30  |ddm|= 1.31e+04
+    sigma = 0.01  Optimized mu = -3.57927226713  entropy = 1.94964685754
+nelec by numeric integration = [156.52436625 156.47562413]
+    Total E(T) = -14822.0933444098  Free energy = -14822.1128408784  E0 = -14822.1030926441
+cycle= 2 E= -14822.0933444098  delta_E=  268  |g|= 67.2  |ddm|= 1.15e+04
+    sigma = 0.01  Optimized mu = -0.141374738364  entropy = 4.50461680919
+nelec by numeric integration = [156.51209992 156.48818893]
+    Total E(T) = -14548.669258302  Free energy = -14548.7143044701  E0 = -14548.6917813861
+cycle= 3 E= -14548.669258302  delta_E=  273  |g|=  102  |ddm|= 9.79e+03
+    sigma = 0.01  Optimized mu = -0.18858456393  entropy = 4.06472808065
+nelec by numeric integration = [156.51742845 156.48272732]
+    Total E(T) = -14750.3699899841  Free energy = -14750.4106372649  E0 = -14750.3903136245
+cycle= 4 E= -14750.3699899841  delta_E= -202  |g|= 85.9  |ddm|= 2.1e+03
+    sigma = 0.01  Optimized mu = -0.0641656727451  entropy = 2.24742333143
+nelec by numeric integration = [156.54997341 156.45013934]
+    Total E(T) = -14773.7643299855  Free energy = -14773.7868042188  E0 = -14773.7755671022
+cycle= 5 E= -14773.7643299855  delta_E= -23.4  |g|= 81.2  |ddm|=  240
+    sigma = 0.01  Optimized mu = -0.0670462598851  entropy = 1.81973405157
+nelec by numeric integration = [156.65970398 156.34039188]
+    Total E(T) = -14784.949599739  Free energy = -14784.9677970795  E0 = -14784.9586984092
+cycle= 6 E= -14784.949599739  delta_E= -11.2  |g|= 80.5  |ddm|=  240
+    sigma = 0.01  Optimized mu = -0.0855515586659  entropy = 0.472839061672
+nelec by numeric integration = [156.94074862 156.05933228]
+    Total E(T) = -14792.8030043787  Free energy = -14792.8077327693  E0 = -14792.805368574
+cycle= 7 E= -14792.8030043787  delta_E= -7.85  |g|=   80  |ddm|=  259
+    sigma = 0.01  Optimized mu = -0.0950959070905  entropy = 0.0118803759174
+nelec by numeric integration = [156.99988067 156.00019236]
+    Total E(T) = -14797.0519782089  Free energy = -14797.0520970127  E0 = -14797.0520376108
+cycle= 8 E= -14797.0519782089  delta_E= -4.25  |g|= 79.7  |ddm|= 49.8
+    sigma = 0.01  Optimized mu = -0.0921975183852  entropy = 0.0081682614591
+nelec by numeric integration = [156.99999071 156.00007462]
+    Total E(T) = -14800.5663327777  Free energy = -14800.5664144603  E0 = -14800.566373619
+cycle= 9 E= -14800.5663327777  delta_E= -3.51  |g|= 80.4  |ddm|= 32.2
+    sigma = 0.01  Optimized mu = -0.0832851203061  entropy = 0.0271840616141
+nelec by numeric integration = [156.99984566 156.00019805]
+    Total E(T) = -14808.5143206401  Free energy = -14808.5145924807  E0 = -14808.5144565604
+cycle= 10 E= -14808.5143206401  delta_E= -7.95  |g|= 79.5  |ddm|= 72.4
+    sigma = 0.01  Optimized mu = -0.0935595548157  entropy = 0.271833274722
+nelec by numeric integration = [156.99214545 156.00786769]
+    Total E(T) = -14827.3011123953  Free energy = -14827.3038307281  E0 = -14827.3024715617
+cycle= 11 E= -14827.3011123953  delta_E= -18.8  |g|= 76.4  |ddm|=  342
+    sigma = 0.01  Optimized mu = -0.0883774218804  entropy = 0.00972803742163
+nelec by numeric integration = [156.99986029 156.00010402]
+    Total E(T) = -14847.6693071167  Free energy = -14847.669404397  E0 = -14847.6693557568
+cycle= 12 E= -14847.6693071167  delta_E= -20.4  |g|= 70.3  |ddm|=  364
+    sigma = 0.01  Optimized mu = -0.0602421605647  entropy = 0.00945709943055
+nelec by numeric integration = [156.99980947 156.00012935]
+    Total E(T) = -14858.8397316135  Free energy = -14858.8398261845  E0 = -14858.839778899
+cycle= 13 E= -14858.8397316135  delta_E= -11.2  |g|= 69.1  |ddm|=  421
+    sigma = 0.01  Optimized mu = 0.918655979345  entropy = 2.46404875
+nelec by numeric integration = [156.56750531 156.4546693 ]
+    Total E(T) = -14491.3382896215  Free energy = -14491.362930109  E0 = -14491.3506098653
+cycle= 14 E= -14491.3382896215  delta_E=  368  |g|=  103  |ddm|= 4.73e+04
+    sigma = 0.01  Optimized mu = -7.38368816898  entropy = 2.31345478036
+nelec by numeric integration = [156.52479672 156.47791798]
+    Total E(T) = -12820.4447921704  Free energy = -12820.4679267182  E0 = -12820.4563594443
+cycle= 15 E= -12820.4447921704  delta_E= 1.67e+03  |g|=  100  |ddm|= 4.98e+04
+    sigma = 0.01  Optimized mu = -0.510153778567  entropy = 5.06629481687
+nelec by numeric integration = [156.52470146 156.47617119]
+    Total E(T) = -14739.4584561471  Free energy = -14739.5091190953  E0 = -14739.4837876212
+cycle= 16 E= -14739.4584561471  delta_E= -1.92e+03  |g|= 72.5  |ddm|= 1.13e+04
+    sigma = 0.01  Optimized mu = 0.64060334569  entropy = 4.67322801519
+nelec by numeric integration = [156.52345582 156.49857277]
+    Total E(T) = -14433.7297523258  Free energy = -14433.776484606  E0 = -14433.7531184659
+cycle= 17 E= -14433.7297523258  delta_E=  306  |g|=  107  |ddm|= 4.55e+04
+    sigma = 0.01  Optimized mu = 0.268332069927  entropy = 5.4361297674
+nelec by numeric integration = [156.5193241  156.48036315]
+    Total E(T) = -14962.6772039539  Free energy = -14962.7315652516  E0 = -14962.7043846027
+cycle= 18 E= -14962.6772039539  delta_E= -529  |g|= 48.5  |ddm|= 4.56e+04
+    sigma = 0.01  Optimized mu = 0.519604351018  entropy = 4.1554618528
+nelec by numeric integration = [156.5236289 156.4880197]
+    Total E(T) = -14032.5782141435  Free energy = -14032.619768762  E0 = -14032.5989914528
+cycle= 19 E= -14032.5782141435  delta_E=  930  |g|=  158  |ddm|= 2.56e+04
+    sigma = 0.01  Optimized mu = 0.385340861399  entropy = 2.51186101981
+nelec by numeric integration = [156.513645   156.49813869]
+    Total E(T) = -13835.54889747  Free energy = -13835.5740160802  E0 = -13835.5614567751
+cycle= 20 E= -13835.54889747  delta_E=  197  |g|=  176  |ddm|= 3.71e+04
+    sigma = 0.01  Optimized mu = 0.113646631255  entropy = 12.0774299976
+nelec by numeric integration = [156.52264245 156.47715565]
+    Total E(T) = -14874.5691529104  Free energy = -14874.6899272104  E0 = -14874.6295400604
+cycle= 21 E= -14874.5691529104  delta_E= -1.04e+03  |g|= 86.7  |ddm|= 3.02e+04
+    sigma = 0.01  Optimized mu = 0.293410439474  entropy = 13.7575684328
+nelec by numeric integration = [156.54419292 156.45517826]
+    Total E(T) = -14722.6842135614  Free energy = -14722.8217892457  E0 = -14722.7530014036
+cycle= 22 E= -14722.6842135614  delta_E=  152  |g|=  116  |ddm|= 1.63e+03
+    sigma = 0.01  Optimized mu = 0.188230578091  entropy = 6.89261581615
+nelec by numeric integration = [156.50968796 156.49014295]
+    Total E(T) = -15018.1003844964  Free energy = -15018.1693106546  E0 = -15018.1348475755
+cycle= 23 E= -15018.1003844964  delta_E= -295  |g|= 66.3  |ddm|= 1.73e+03
+    sigma = 0.01  Optimized mu = 0.317189030936  entropy = 12.7856199721
+nelec by numeric integration = [156.50335856 156.49654239]
+    Total E(T) = -14869.6304576574  Free energy = -14869.7583138571  E0 = -14869.6943857572
+cycle= 24 E= -14869.6304576574  delta_E=  148  |g|= 97.3  |ddm|= 1.16e+03
+    sigma = 0.01  Optimized mu = 0.449844437806  entropy = 6.30250023615
+nelec by numeric integration = [156.50993338 156.4921727 ]
+    Total E(T) = -14797.4739181388  Free energy = -14797.5369431411  E0 = -14797.5054306399
+cycle= 25 E= -14797.4739181388  delta_E= 72.2  |g|=  111  |ddm|= 2.68e+03
+    sigma = 0.01  Optimized mu = 0.278269058349  entropy = 11.747302616
+nelec by numeric integration = [156.5099384  156.48977727]
+    Total E(T) = -15035.9209598652  Free energy = -15036.0384328914  E0 = -15035.9796963783
+cycle= 26 E= -15035.9209598652  delta_E= -238  |g|= 55.3  |ddm|= 2.44e+03
+    sigma = 0.01  Optimized mu = 0.200901354877  entropy = 5.90448762044
+nelec by numeric integration = [156.50732816 156.49245541]
+    Total E(T) = -15000.6283006545  Free energy = -15000.6873455307  E0 = -15000.6578230926
+cycle= 27 E= -15000.6283006545  delta_E= 35.3  |g|= 74.5  |ddm|= 82.1
+    sigma = 0.01  Optimized mu = -0.100456490126  entropy = 2.37429293285
+nelec by numeric integration = [156.50231326 156.49858824]
+    Total E(T) = -14726.4220890219  Free energy = -14726.4458319512  E0 = -14726.4339604865
+cycle= 28 E= -14726.4220890219  delta_E=  274  |g|= 87.3  |ddm|= 6.5e+03
+    sigma = 0.01  Optimized mu = -0.301972934714  entropy = 4.25758641331
+nelec by numeric integration = [156.50126055 156.49950523]
+    Total E(T) = -14940.6199900507  Free energy = -14940.6625659148  E0 = -14940.6412779828
+cycle= 29 E= -14940.6199900507  delta_E= -214  |g|= 61.3  |ddm|= 5.12e+03
+    sigma = 0.01  Optimized mu = 0.276856455673  entropy = 9.30458551464
+nelec by numeric integration = [156.50477865 156.49525345]
+    Total E(T) = -15114.6847318917  Free energy = -15114.7777777468  E0 = -15114.7312548192
+cycle= 30 E= -15114.6847318917  delta_E= -174  |g|= 28.1  |ddm|= 1.8e+03
+    sigma = 0.01  Optimized mu = 0.798622159031  entropy = 8.66297280744
+nelec by numeric integration = [156.51941817 156.50194832]
+    Total E(T) = -14873.2317607092  Free energy = -14873.3183904372  E0 = -14873.2750755732
+cycle= 31 E= -14873.2317607092  delta_E=  241  |g|= 55.8  |ddm|= 3.81e+04
+    sigma = 0.01  Optimized mu = 0.53029135054  entropy = 7.90346313465
+nelec by numeric integration = [156.51132404 156.50353915]
+    Total E(T) = -14958.4447696485  Free energy = -14958.5238042799  E0 = -14958.4842869642
+cycle= 32 E= -14958.4447696485  delta_E= -85.2  |g|= 53.6  |ddm|= 2.77e+04
+    sigma = 0.01  Optimized mu = 0.53005705847  entropy = 3.26408422786
+nelec by numeric integration = [156.51419795 156.49868433]
+    Total E(T) = -14984.0724057583  Free energy = -14984.1050466006  E0 = -14984.0887261794
+cycle= 33 E= -14984.0724057583  delta_E= -25.6  |g|=   53  |ddm|= 4.55e+03
+    sigma = 0.01  Optimized mu = 0.514680694409  entropy = 2.33082124259
+nelec by numeric integration = [156.51763398 156.49400517]
+    Total E(T) = -15007.3758342087  Free energy = -15007.3991424212  E0 = -15007.387488315
+cycle= 34 E= -15007.3758342087  delta_E= -23.3  |g|= 46.3  |ddm|= 1.6e+03
+    sigma = 0.01  Optimized mu = 0.489854262267  entropy = 5.22628624988
+nelec by numeric integration = [156.50965626 156.50144038]
+    Total E(T) = -15025.317249902  Free energy = -15025.3695127645  E0 = -15025.3433813332
+cycle= 35 E= -15025.317249902  delta_E= -17.9  |g|= 39.4  |ddm|= 2e+03
+    sigma = 0.01  Optimized mu = 0.487620665175  entropy = 2.39822663385
+nelec by numeric integration = [156.5084434  156.50118764]
+    Total E(T) = -15032.7080129871  Free energy = -15032.7319952535  E0 = -15032.7200041203
+cycle= 36 E= -15032.7080129871  delta_E= -7.39  |g|= 38.5  |ddm|=  651
+    sigma = 0.01  Optimized mu = 0.410404437673  entropy = 5.71404171162
+nelec by numeric integration = [156.5038427  156.50164325]
+    Total E(T) = -14647.0671865003  Free energy = -14647.1243269174  E0 = -14647.0957567088
+cycle= 37 E= -14647.0671865003  delta_E=  386  |g|=  124  |ddm|= 4.76e+03
+    sigma = 0.01  Optimized mu = 0.454392759298  entropy = 9.30390526711
+nelec by numeric integration = [156.5040245  156.50138504]
+    Total E(T) = -14947.0415984264  Free energy = -14947.1346374791  E0 = -14947.0881179527
+cycle= 38 E= -14947.0415984264  delta_E= -300  |g|= 78.3  |ddm|= 4.25e+03
+    sigma = 0.01  Optimized mu = 0.497339786877  entropy = 5.11159328367
+nelec by numeric integration = [156.50542563 156.50324495]
+    Total E(T) = -14960.0664840019  Free energy = -14960.1175999347  E0 = -14960.0920419683
+cycle= 39 E= -14960.0664840019  delta_E=  -13  |g|= 63.5  |ddm|=  965
+    sigma = 0.01  Optimized mu = 0.320803419371  entropy = 4.48879153555
+nelec by numeric integration = [156.50795224 156.50306197]
+    Total E(T) = -14271.4642319627  Free energy = -14271.5091198781  E0 = -14271.4866759204
+cycle= 40 E= -14271.4642319627  delta_E=  689  |g|=  137  |ddm|= 2.02e+04
+    sigma = 0.01  Optimized mu = 0.197795720244  entropy = 5.02802039858
+nelec by numeric integration = [156.50157239 156.49796676]
+    Total E(T) = -14682.40158317  Free energy = -14682.451863374  E0 = -14682.426723272
+cycle= 41 E= -14682.40158317  delta_E= -411  |g|=  119  |ddm|= 2e+04
+    sigma = 0.01  Optimized mu = 0.37616579001  entropy = 6.26158978346
+nelec by numeric integration = [156.50097914 156.49910551]
+    Total E(T) = -15020.0254504711  Free energy = -15020.088066369  E0 = -15020.0567584201
+cycle= 42 E= -15020.0254504711  delta_E= -338  |g|= 54.9  |ddm|= 2.16e+03
+    sigma = 0.01  Optimized mu = -2.55449227888  entropy = 2.04228516388
+nelec by numeric integration = [156.50088326 156.50052546]
+    Total E(T) = -13940.2235419949  Free energy = -13940.2439648466  E0 = -13940.2337534207
+cycle= 43 E= -13940.2235419949  delta_E= 1.08e+03  |g|=  163  |ddm|= 5.23e+03
+    sigma = 0.01  Optimized mu = -1.2188953381  entropy = 3.76552210698
+nelec by numeric integration = [156.50063989 156.50016891]
+    Total E(T) = -14774.6304224265  Free energy = -14774.6680776475  E0 = -14774.649250037
+cycle= 44 E= -14774.6304224265  delta_E= -834  |g|= 70.8  |ddm|= 5.19e+03
+    sigma = 0.01  Optimized mu = 0.270447140926  entropy = 7.5668812603
+nelec by numeric integration = [156.5001735  156.49957672]
+    Total E(T) = -14973.1615432161  Free energy = -14973.2372120287  E0 = -14973.1993776224
+cycle= 45 E= -14973.1615432161  delta_E= -199  |g|= 61.7  |ddm|= 1.3e+03
+    sigma = 0.01  Optimized mu = 0.250769778529  entropy = 5.98398708206
+nelec by numeric integration = [156.50032893 156.49944181]
+    Total E(T) = -14938.283712418  Free energy = -14938.3435522889  E0 = -14938.3136323535
+cycle= 46 E= -14938.283712418  delta_E= 34.9  |g|= 84.1  |ddm|=  386
+    sigma = 0.01  Optimized mu = 0.274164610064  entropy = 3.04292661665
+nelec by numeric integration = [156.50043457 156.49931385]
+    Total E(T) = -14957.8030467125  Free energy = -14957.8334759787  E0 = -14957.8182613456
+cycle= 47 E= -14957.8030467125  delta_E= -19.5  |g|= 81.6  |ddm|=  174
+    sigma = 0.01  Optimized mu = 0.295694306372  entropy = 1.7747256412
+nelec by numeric integration = [156.50051466 156.49923588]
+    Total E(T) = -14963.3025794266  Free energy = -14963.3203266831  E0 = -14963.3114530549
+cycle= 48 E= -14963.3025794266  delta_E= -5.5  |g|= 77.3  |ddm|= 46.3
+    sigma = 0.01  Optimized mu = 0.318944081768  entropy = 2.1134920356
+nelec by numeric integration = [156.50068635 156.4990528 ]
+    Total E(T) = -14969.365085571  Free energy = -14969.3862204914  E0 = -14969.3756530312
+cycle= 49 E= -14969.365085571  delta_E= -6.06  |g|= 78.4  |ddm|=  141
+    sigma = 0.01  Optimized mu = 0.375289845316  entropy = 8.15373269638
+nelec by numeric integration = [156.50001623 156.49916351]
+    Total E(T) = -14891.8208332202  Free energy = -14891.9023705472  E0 = -14891.8616018837
+cycle= 50 E= -14891.8208332202  delta_E= 77.5  |g|= 83.3  |ddm|= 3.05e+03
+    sigma = 0.01  Optimized mu = 0.39694601283  entropy = 9.82617265963
+nelec by numeric integration = [156.50039734 156.49953674]
+    Total E(T) = -15051.9419810872  Free energy = -15052.0402428138  E0 = -15051.9911119505
+cycle= 51 E= -15051.9419810872  delta_E= -160  |g|= 45.8  |ddm|= 2.42e+03
+    sigma = 0.01  Optimized mu = 0.434290810034  entropy = 9.49782975248
+nelec by numeric integration = [156.50109661 156.49977575]
+    Total E(T) = -15058.8628774342  Free energy = -15058.9578557318  E0 = -15058.910366583
+cycle= 52 E= -15058.8628774342  delta_E= -6.92  |g|= 39.5  |ddm|=  507
+    sigma = 0.01  Optimized mu = 0.353646049047  entropy = 4.33992905458
+nelec by numeric integration = [156.50021332 156.49988787]
+    Total E(T) = -14954.6468410579  Free energy = -14954.6902403484  E0 = -14954.6685407032
+cycle= 53 E= -14954.6468410579  delta_E=  104  |g|= 84.3  |ddm|=  623
+    sigma = 0.01  Optimized mu = 0.366986804072  entropy = 2.41696524436
+nelec by numeric integration = [156.49993344 156.49986824]
+    Total E(T) = -14769.565314739  Free energy = -14769.5894843915  E0 = -14769.5773995653
+cycle= 54 E= -14769.565314739  delta_E=  185  |g|=  114  |ddm|= 1.13e+03
+    sigma = 0.01  Optimized mu = 0.146693806684  entropy = 2.6954667092
+nelec by numeric integration = [156.49992475 156.49986734]
+    Total E(T) = -14801.497052746  Free energy = -14801.5240074131  E0 = -14801.5105300796
+cycle= 55 E= -14801.497052746  delta_E= -31.9  |g|= 97.8  |ddm|= 2.2e+03
+    sigma = 0.01  Optimized mu = 0.180251926331  entropy = 2.5190062492
+nelec by numeric integration = [156.49991053 156.4998927 ]
+    Total E(T) = -14725.6955582087  Free energy = -14725.7207482712  E0 = -14725.7081532399
+cycle= 56 E= -14725.6955582087  delta_E= 75.8  |g|=  122  |ddm|= 2.19e+03
+    sigma = 0.01  Optimized mu = -2.12599543636  entropy = 2.10442927681
+nelec by numeric integration = [156.50088807 156.50082783]
+    Total E(T) = -14077.310458917  Free energy = -14077.3315032098  E0 = -14077.3209810634
+cycle= 57 E= -14077.310458917  delta_E=  648  |g|=  141  |ddm|= 4.83e+03
+    sigma = 0.01  Optimized mu = -0.447015744363  entropy = 1.98097392764
+nelec by numeric integration = [156.50015341 156.50010473]
+    Total E(T) = -14892.0202678167  Free energy = -14892.040077556  E0 = -14892.0301726863
+cycle= 58 E= -14892.0202678167  delta_E= -815  |g|= 64.6  |ddm|= 4.9e+03
+    sigma = 0.01  Optimized mu = 0.395198917618  entropy = 8.19911426811
+nelec by numeric integration = [156.50006801 156.49990047]
+    Total E(T) = -14998.0724951485  Free energy = -14998.1544862912  E0 = -14998.1134907198
+cycle= 59 E= -14998.0724951485  delta_E= -106  |g|= 65.3  |ddm|=  773
+    sigma = 0.01  Optimized mu = 0.482257192162  entropy = 4.77798411447
+nelec by numeric integration = [156.50083052 156.50066352]
+    Total E(T) = -14966.6627511258  Free energy = -14966.710530967  E0 = -14966.6866410464
+cycle= 60 E= -14966.6627511258  delta_E= 31.4  |g|= 71.6  |ddm|=  398
+    sigma = 0.01  Optimized mu = 0.45307708192  entropy = 1.55573947466
+nelec by numeric integration = [156.50136167 156.50103295]
+    Total E(T) = -14968.2493741531  Free energy = -14968.2649315478  E0 = -14968.2571528504
+cycle= 61 E= -14968.2493741531  delta_E= -1.59  |g|= 75.3  |ddm|=  149
+    sigma = 0.01  Optimized mu = 0.412255120417  entropy = 2.84490906048
+nelec by numeric integration = [156.50175001 156.50113019]
+    Total E(T) = -14984.995153666  Free energy = -14985.0236027566  E0 = -14985.0093782113
+cycle= 62 E= -14984.995153666  delta_E= -16.7  |g|=   70  |ddm|=  126
+    sigma = 0.01  Optimized mu = 0.425485831431  entropy = 1.90659917553
+nelec by numeric integration = [156.50225208 156.50052917]
+    Total E(T) = -14987.6470427713  Free energy = -14987.6661087631  E0 = -14987.6565757672
+cycle= 63 E= -14987.6470427713  delta_E= -2.65  |g|= 67.5  |ddm|= 83.6
+    sigma = 0.01  Optimized mu = 0.493853566506  entropy = 3.73405166057
+nelec by numeric integration = [156.50269362 156.50181418]
+    Total E(T) = -14938.4543584369  Free energy = -14938.4916989535  E0 = -14938.4730286952
+cycle= 64 E= -14938.4543584369  delta_E= 49.2  |g|= 74.7  |ddm|= 2.67e+03
+    sigma = 0.01  Optimized mu = 0.621949503113  entropy = 5.92648159459
+nelec by numeric integration = [156.5082999  156.50813445]
+    Total E(T) = -14846.5390148999  Free energy = -14846.5982797158  E0 = -14846.5686473079
+cycle= 65 E= -14846.5390148999  delta_E= 91.9  |g|= 76.1  |ddm|= 6.44e+03
+    sigma = 0.01  Optimized mu = 0.564602012887  entropy = 2.28126411243
+nelec by numeric integration = [156.50803186 156.50794699]
+    Total E(T) = -14843.0269461276  Free energy = -14843.0497587687  E0 = -14843.0383524482
+cycle= 66 E= -14843.0269461276  delta_E= 3.51  |g|= 74.8  |ddm|= 3.11e+03
+    sigma = 0.01  Optimized mu = 0.635178383027  entropy = 6.10967521336
+nelec by numeric integration = [156.50996101 156.50981066]
+    Total E(T) = -14766.4412105553  Free energy = -14766.5023073075  E0 = -14766.4717589314
+cycle= 67 E= -14766.4412105553  delta_E= 76.6  |g|=   75  |ddm|= 1.39e+04
+    sigma = 0.01  Optimized mu = -0.215748603834  entropy = 2.54968014912
+nelec by numeric integration = [156.50548263 156.50544629]
+    Total E(T) = -12392.5635676249  Free energy = -12392.5890644264  E0 = -12392.5763160257
+cycle= 68 E= -12392.5635676249  delta_E= 2.37e+03  |g|=  230  |ddm|= 3.88e+04
+    sigma = 0.01  Optimized mu = 0.130312667198  entropy = 4.31710103647
+nelec by numeric integration = [156.49955895 156.49950948]
+    Total E(T) = -14572.7947590735  Free energy = -14572.8379300839  E0 = -14572.8163445787
+cycle= 69 E= -14572.7947590735  delta_E= -2.18e+03  |g|=  119  |ddm|= 4.07e+04
+    sigma = 0.01  Optimized mu = -0.568765586789  entropy = 4.87361602387
+nelec by numeric integration = [156.50006746 156.50004266]
+    Total E(T) = -13217.9807645901  Free energy = -13218.0295007504  E0 = -13218.0051326703
+cycle= 70 E= -13217.9807645901  delta_E= 1.35e+03  |g|=  204  |ddm|= 9.62e+03
+    sigma = 0.01  Optimized mu = -2.63633241078  entropy = 2.0913834504
+nelec by numeric integration = [156.50086082 156.50084864]
+    Total E(T) = -14132.6147384854  Free energy = -14132.6356523199  E0 = -14132.6251954026
+cycle= 71 E= -14132.6147384854  delta_E= -915  |g|=  129  |ddm|= 5.92e+03
+    sigma = 0.01  Optimized mu = -0.551335201397  entropy = 1.58644013812
+nelec by numeric integration = [156.50000599 156.49998209]
+    Total E(T) = -14988.651049943  Free energy = -14988.6669143444  E0 = -14988.6589821437
+cycle= 72 E= -14988.651049943  delta_E= -856  |g|= 49.5  |ddm|= 4.33e+03
+    sigma = 0.01  Optimized mu = 0.044849883047  entropy = 5.73148593727
+nelec by numeric integration = [156.50002402 156.49997617]
+    Total E(T) = -14665.5173992642  Free energy = -14665.5747141236  E0 = -14665.5460566939
+cycle= 73 E= -14665.5173992642  delta_E=  323  |g|=  136  |ddm|= 3.64e+03
+    sigma = 0.01  Optimized mu = -0.000637336162875  entropy = 8.69764540869
+nelec by numeric integration = [156.50009427 156.49997278]
+    Total E(T) = -15035.021678902  Free energy = -15035.1086553561  E0 = -15035.0651671291
+cycle= 74 E= -15035.021678902  delta_E= -370  |g|= 57.2  |ddm|= 2.15e+03
+    sigma = 0.01  Optimized mu = 0.0506375796204  entropy = 2.66420901617
+nelec by numeric integration = [156.50010553 156.50008699]
+    Total E(T) = -14791.4411254929  Free energy = -14791.4677675831  E0 = -14791.454446538
+cycle= 75 E= -14791.4411254929  delta_E=  244  |g|=  125  |ddm|= 1.29e+03
+    sigma = 0.01  Optimized mu = 0.0933768757539  entropy = 2.08441596072
+nelec by numeric integration = [156.50013876 156.50008854]
+    Total E(T) = -14784.3192877173  Free energy = -14784.3401318769  E0 = -14784.3297097971
+cycle= 76 E= -14784.3192877173  delta_E= 7.12  |g|=  125  |ddm|=  114
+    sigma = 0.01  Optimized mu = 0.113065204373  entropy = 8.53402403022
+nelec by numeric integration = [156.50005397 156.50002844]
+    Total E(T) = -14583.7856737356  Free energy = -14583.8710139759  E0 = -14583.8283438558
+cycle= 77 E= -14583.7856737356  delta_E=  201  |g|=  146  |ddm|=  418
+    sigma = 0.01  Optimized mu = 0.106527695899  entropy = 2.38318960967
+nelec by numeric integration = [156.50001947 156.49999104]
+    Total E(T) = -14559.2051264937  Free energy = -14559.2289583898  E0 = -14559.2170424418
+cycle= 78 E= -14559.2051264937  delta_E= 24.6  |g|=  149  |ddm|=  174
+    sigma = 0.01  Optimized mu = 0.217115526074  entropy = 2.73783399423
+nelec by numeric integration = [156.49959044 156.49957922]
+    Total E(T) = -14356.4772703227  Free energy = -14356.5046486626  E0 = -14356.4909594927
+cycle= 79 E= -14356.4772703227  delta_E=  203  |g|=  160  |ddm|= 7.13e+03
+    sigma = 0.01  Optimized mu = 0.740850546597  entropy = 3.53237231373
+nelec by numeric integration = [156.50895111 156.50894536]
+    Total E(T) = -14073.4121028916  Free energy = -14073.4474266147  E0 = -14073.4297647532
+cycle= 80 E= -14073.4121028916  delta_E=  283  |g|=  167  |ddm|= 2.75e+04
+    sigma = 0.01  Optimized mu = 0.589977455715  entropy = 6.3932124367
+nelec by numeric integration = [156.50918361 156.50916641]
+    Total E(T) = -14828.5126350126  Free energy = -14828.5765671369  E0 = -14828.5446010748
+cycle= 81 E= -14828.5126350126  delta_E= -755  |g|= 79.1  |ddm|= 2.61e+04
+    sigma = 0.01  Optimized mu = -0.443891398121  entropy = 6.27668434361
+nelec by numeric integration = [156.49972721 156.49971426]
+    Total E(T) = -13504.50403377  Free energy = -13504.5668006134  E0 = -13504.5354171917
+cycle= 82 E= -13504.50403377  delta_E= 1.32e+03  |g|=  196  |ddm|= 1.04e+04
+    sigma = 0.01  Optimized mu = 0.208895348449  entropy = 3.08064022615
+nelec by numeric integration = [156.50009427 156.50008999]
+    Total E(T) = -14842.7035481047  Free energy = -14842.734354507  E0 = -14842.7189513059
+cycle= 83 E= -14842.7035481047  delta_E= -1.34e+03  |g|= 96.6  |ddm|= 9.98e+03
+    sigma = 0.01  Optimized mu = -0.0367707506544  entropy = 2.85520827803
+nelec by numeric integration = [156.5002876  156.50028065]
+    Total E(T) = -14738.8502778381  Free energy = -14738.8788299209  E0 = -14738.8645538795
+cycle= 84 E= -14738.8502778381  delta_E=  104  |g|=  100  |ddm|= 1.65e+03
+    sigma = 0.01  Optimized mu = -0.401191544268  entropy = 1.56173928818

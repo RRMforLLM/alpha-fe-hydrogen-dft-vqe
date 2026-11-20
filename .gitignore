@@ -1,0 +1,41 @@
+claude_accessKeys.csv
+claude_accessKeys.txt
+
+CLAUDE.md
+HANDOFF.md
+
+# --- Secrets / credentials ---
+*.pem
+*accessKeys*
+.env
+.aws/
+
+# --- Large binaries (GitHub rejects files >100 MB; keep on EC2/Mac) ---
+*.gpw
+*.tar.gz
+Miniconda3-*.sh
+
+# --- EC2 home dotfiles (shell config/history, not project data) ---
+ec2-home/.bash_history
+ec2-home/.bash_logout
+ec2-home/.bashrc
+ec2-home/.profile
+ec2-home/.sudo_as_admin_successful
+ec2-home/.config/
+
+# --- Python / OS / editor junk ---
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+.vscode/
+.claude/settings.local.json
+
+# --- LaTeX build artifacts (no *.log/*.out: GPAW logs are data) ---
+*.aux
+*.toc
+*.bbl
+*.blg
+*.synctex.gz
+*.fls
+*.fdb_latexmk
