@@ -1,0 +1,4 @@
+WARN: Even tempered Gaussians are generated as DF auxbasis for  H Fe
+WARN: HOMO 0.13434715987944 >= LUMO 0.0823940349355357
+output file: gb_R2_H_uks_atom_2S9.log
+RESULT {"xyz": "gb_R2_H.xyz", "variant": "uks_atom", "spin": 9, "e_tot": -617.8882668526026, "converged": false, "e_sep": -617.5134, "bind_eV": -10.200646624771965, "s2": 28.818427311250367, "minutes": 194.33883197704952}

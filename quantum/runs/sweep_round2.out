@@ -1,0 +1,29 @@
+06:31:03 start gb_R2_H.xyz roks_newton 19
+06:31:03 start gb_R2_H.xyz roks_newton 21
+06:31:03 start gb_R2_noH.xyz roks_newton 16
+06:31:03 start gb_R2_noH.xyz roks_newton 18
+06:31:03 start gb_R2_noH.xyz roks_newton 14
+06:31:03 start gb_R2_noH.xyz roks_newton 20
+06:31:03 start bulk_R2_H.xyz roks_newton 13
+06:31:03 start bulk_R2_H.xyz roks_newton 15
+06:31:03 start bulk_R2_H.xyz roks_newton 11
+06:31:03 start bulk_R2_H.xyz roks_newton 17
+06:31:03 start bulk_R2_noH.xyz roks_newton 14
+06:31:03 start bulk_R2_noH.xyz roks_newton 16
+06:31:03 start bulk_R2_noH.xyz roks_newton 12
+06:31:03 start bulk_R2_noH.xyz roks_newton 18
+07:12:04 done bulk_R2_noH.xyz roks_newton 12 rc=0
+07:14:12 done bulk_R2_noH.xyz roks_newton 18 rc=0
+07:45:07 done bulk_R2_noH.xyz roks_newton 16 rc=0
+07:54:15 done bulk_R2_H.xyz roks_newton 13 rc=0
+08:00:35 done bulk_R2_H.xyz roks_newton 17 rc=0
+08:05:14 done bulk_R2_H.xyz roks_newton 11 rc=0
+08:07:15 done bulk_R2_H.xyz roks_newton 15 rc=0
+08:08:16 done bulk_R2_noH.xyz roks_newton 14 rc=0
+08:17:33 done gb_R2_noH.xyz roks_newton 16 rc=0
+08:25:03 done gb_R2_H.xyz roks_newton 19 rc=0
+08:59:54 done gb_R2_noH.xyz roks_newton 14 rc=0
+09:01:54 done gb_R2_noH.xyz roks_newton 18 rc=0
+09:02:51 done gb_R2_H.xyz roks_newton 21 rc=0
+09:33:50 done gb_R2_noH.xyz roks_newton 20 rc=0
+ALLDONE 0

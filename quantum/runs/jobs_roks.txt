@@ -1,0 +1,5 @@
+gb_R2_H.xyz roks_atom 13
+gb_R2_H.xyz roks_atom 11
+gb_R2_H.xyz roks_atom 15
+gb_R2_H.xyz roks_atom 9
+gb_R2_H.xyz roks_atom 17

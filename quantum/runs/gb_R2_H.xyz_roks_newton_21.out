@@ -1,0 +1,3 @@
+WARN: Even tempered Gaussians are generated as DF auxbasis for  H Fe
+output file: gb_R2_H_roks_newton_2S21.log
+RESULT {"xyz": "gb_R2_H.xyz", "variant": "roks_newton", "spin": 21, "e_tot": -617.8391986330773, "converged": true, "e_sep": -617.5134, "bind_eV": -8.865432362938336, "s2": 120.75, "minutes": 151.7549012819926}

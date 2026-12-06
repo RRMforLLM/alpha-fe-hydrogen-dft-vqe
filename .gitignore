@@ -39,3 +39,7 @@ __pycache__/
 *.synctex.gz
 *.fls
 *.fdb_latexmk
+articulo_divulgacion/
+articulo_investigacion/
+divulgative-article.pdf
+research-article.pdf
