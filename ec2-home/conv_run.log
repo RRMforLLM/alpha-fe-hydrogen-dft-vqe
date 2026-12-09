@@ -1,0 +1,997 @@
+rank=0 L00: Traceback (most recent call last):
+rank=3 L00: Traceback (most recent call last):
+rank=3 L01:   File "/home/ubuntu/miniconda/envs/q-chem/bin/gpaw", line 8, in <module>
+rank=3 L02:     sys.exit(main())
+rank=3 L03:              ^^^^^^
+rank=3 L04:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/main.py", line 138, in main
+rank=3 L05:     ase_main('gpaw', 'GPAW command-line tool', __version__,
+rank=3 L06:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/cli/main.py", line 106, in main
+rank=3 L07:     f(args)
+rank=3 L08:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/python.py", line 48, in run
+rank=3 L09:     runpy.run_path(args.arguments[0], run_name='__main__')
+rank=3 L10:   File "<frozen runpy>", line 287, in run_path
+rank=3 L11:   File "<frozen runpy>", line 98, in _run_module_code
+rank=3 L12:   File "<frozen runpy>", line 88, in _run_code
+rank=3 L13:   File "conv.py", line 59, in <module>
+rank=3 L14:     e = float(at.get_potential_energy())
+rank=3 L15:               ^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=3 L16:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/atoms.py", line 1971, in get_potential_energy
+rank=3 L17:     energy = self._calc.get_potential_energy(self)
+rank=3 L18:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=3 L19:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 292, in get_potential_energy
+rank=3 L20:     return self.calculate_property(atoms,
+rank=4 L00: Traceback (most recent call last):
+rank=4 L01:   File "/home/ubuntu/miniconda/envs/q-chem/bin/gpaw", line 8, in <module>
+rank=4 L02:     sys.exit(main())
+rank=4 L03:              ^^^^^^
+rank=4 L04:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/main.py", line 138, in main
+rank=4 L05:     ase_main('gpaw', 'GPAW command-line tool', __version__,
+rank=4 L06:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/cli/main.py", line 106, in main
+rank=4 L07:     f(args)
+rank=4 L08:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/python.py", line 48, in run
+rank=4 L09:     runpy.run_path(args.arguments[0], run_name='__main__')
+rank=4 L10:   File "<frozen runpy>", line 287, in run_path
+rank=4 L11:   File "<frozen runpy>", line 98, in _run_module_code
+rank=4 L12:   File "<frozen runpy>", line 88, in _run_code
+rank=4 L13:   File "conv.py", line 59, in <module>
+rank=4 L14:     e = float(at.get_potential_energy())
+rank=4 L15:               ^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=4 L16:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/atoms.py", line 1971, in get_potential_energy
+rank=4 L17:     energy = self._calc.get_potential_energy(self)
+rank=4 L18:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=4 L19:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 292, in get_potential_energy
+rank=4 L20:     return self.calculate_property(atoms,
+rank=4 L21:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=4 L22:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 215, in calculate_property
+rank=4 L23:     for _ in self.iconverge(atoms, need_wfs=need_wfs):
+rank=5 L00: Traceback (most recent call last):
+rank=5 L01:   File "/home/ubuntu/miniconda/envs/q-chem/bin/gpaw", line 8, in <module>
+rank=5 L02:     sys.exit(main())
+rank=5 L03:              ^^^^^^
+rank=5 L04:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/main.py", line 138, in main
+rank=5 L05:     ase_main('gpaw', 'GPAW command-line tool', __version__,
+rank=5 L06:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/cli/main.py", line 106, in main
+rank=5 L07:     f(args)
+rank=5 L08:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/python.py", line 48, in run
+rank=5 L09:     runpy.run_path(args.arguments[0], run_name='__main__')
+rank=5 L10:   File "<frozen runpy>", line 287, in run_path
+rank=5 L11:   File "<frozen runpy>", line 98, in _run_module_code
+rank=5 L12:   File "<frozen runpy>", line 88, in _run_code
+rank=5 L13:   File "conv.py", line 59, in <module>
+rank=5 L14:     e = float(at.get_potential_energy())
+rank=5 L15:               ^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=5 L16:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/atoms.py", line 1971, in get_potential_energy
+rank=5 L17:     energy = self._calc.get_potential_energy(self)
+rank=5 L18:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=5 L19:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 292, in get_potential_energy
+rank=5 L20:     return self.calculate_property(atoms,
+rank=5 L21:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=5 L22:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 215, in calculate_property
+rank=5 L23:     for _ in self.iconverge(atoms, need_wfs=need_wfs):
+rank=5 L24:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=5 L25:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 153, in iconverge
+rank=5 L26:     self.create_new_calculation(atoms)
+rank=7 L00: Traceback (most recent call last):
+rank=7 L01:   File "/home/ubuntu/miniconda/envs/q-chem/bin/gpaw", line 8, in <module>
+rank=7 L02:     sys.exit(main())
+rank=7 L03:              ^^^^^^
+rank=7 L04:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/main.py", line 138, in main
+rank=7 L05:     ase_main('gpaw', 'GPAW command-line tool', __version__,
+rank=7 L06:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/cli/main.py", line 106, in main
+rank=7 L07:     f(args)
+rank=7 L08:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/python.py", line 48, in run
+rank=7 L09:     runpy.run_path(args.arguments[0], run_name='__main__')
+rank=7 L10:   File "<frozen runpy>", line 287, in run_path
+rank=7 L11:   File "<frozen runpy>", line 98, in _run_module_code
+rank=7 L12:   File "<frozen runpy>", line 88, in _run_code
+rank=7 L13:   File "conv.py", line 59, in <module>
+rank=7 L14:     e = float(at.get_potential_energy())
+rank=7 L15:               ^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=7 L16:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/atoms.py", line 1971, in get_potential_energy
+rank=7 L17:     energy = self._calc.get_potential_energy(self)
+rank=7 L18:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=7 L19:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 292, in get_potential_energy
+rank=7 L20:     return self.calculate_property(atoms,
+rank=7 L21:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=7 L22:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 215, in calculate_property
+rank=7 L23:     for _ in self.iconverge(atoms, need_wfs=need_wfs):
+rank=7 L24:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=7 L25:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 153, in iconverge
+rank=7 L26:     self.create_new_calculation(atoms)
+rank=7 L27:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 258, in create_new_calculation
+rank=7 L28:     self._dft = DFT.from_parameters(
+rank=7 L29:                 ^^^^^^^^^^^^^^^^^^^^
+rank=2 L00: Traceback (most recent call last):
+rank=2 L01:   File "/home/ubuntu/miniconda/envs/q-chem/bin/gpaw", line 8, in <module>
+rank=2 L02:     sys.exit(main())
+rank=2 L03:              ^^^^^^
+rank=2 L04:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/main.py", line 138, in main
+rank=2 L05:     ase_main('gpaw', 'GPAW command-line tool', __version__,
+rank=2 L06:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/cli/main.py", line 106, in main
+rank=2 L07:     f(args)
+rank=2 L08:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/python.py", line 48, in run
+rank=2 L09:     runpy.run_path(args.arguments[0], run_name='__main__')
+rank=2 L10:   File "<frozen runpy>", line 287, in run_path
+rank=2 L11:   File "<frozen runpy>", line 98, in _run_module_code
+rank=2 L12:   File "<frozen runpy>", line 88, in _run_code
+rank=2 L13:   File "conv.py", line 59, in <module>
+rank=2 L14:     e = float(at.get_potential_energy())
+rank=2 L15:               ^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=2 L16:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/atoms.py", line 1971, in get_potential_energy
+rank=2 L17:     energy = self._calc.get_potential_energy(self)
+rank=2 L18:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=2 L19:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 292, in get_potential_energy
+rank=2 L20:     return self.calculate_property(atoms,
+rank=2 L21:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=2 L22:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 215, in calculate_property
+rank=2 L23:     for _ in self.iconverge(atoms, need_wfs=need_wfs):
+rank=2 L24:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=2 L25:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 153, in iconverge
+rank=2 L26:     self.create_new_calculation(atoms)
+rank=2 L27:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 258, in create_new_calculation
+rank=2 L28:     self._dft = DFT.from_parameters(
+rank=2 L29:                 ^^^^^^^^^^^^^^^^^^^^
+rank=2 L30:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/calculation.py", line 158, in from_parameters
+rank=2 L31:     return cls(
+rank=3 L21:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=3 L22:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 215, in calculate_property
+rank=3 L23:     for _ in self.iconverge(atoms, need_wfs=need_wfs):
+rank=3 L24:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=3 L25:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 153, in iconverge
+rank=3 L26:     self.create_new_calculation(atoms)
+rank=3 L27:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 258, in create_new_calculation
+rank=3 L28:     self._dft = DFT.from_parameters(
+rank=3 L29:                 ^^^^^^^^^^^^^^^^^^^^
+rank=3 L30:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/calculation.py", line 158, in from_parameters
+rank=3 L31:     return cls(
+rank=3 L32:            ^^^^
+rank=3 L33:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/calculation.py", line 135, in __init__
+rank=3 L34:     _components = params.create_dft_calculation_components(
+rank=3 L35:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=3 L36:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/dft.py", line 996, in create_dft_calculation_components
+rank=3 L37:     pot_calc = builder.create_potential_calculator()
+rank=3 L38:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=3 L39:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/builder.py", line 166, in create_potential_calculator
+rank=3 L40:     self.create_poisson_solver(extensions),
+rank=4 L24:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=4 L25:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 153, in iconverge
+rank=4 L26:     self.create_new_calculation(atoms)
+rank=4 L27:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 258, in create_new_calculation
+rank=4 L28:     self._dft = DFT.from_parameters(
+rank=4 L29:                 ^^^^^^^^^^^^^^^^^^^^
+rank=4 L30:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/calculation.py", line 158, in from_parameters
+rank=4 L31:     return cls(
+rank=4 L32:            ^^^^
+rank=4 L33:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/calculation.py", line 135, in __init__
+rank=4 L34:     _components = params.create_dft_calculation_components(
+rank=4 L35:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=4 L36:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/dft.py", line 996, in create_dft_calculation_components
+rank=4 L37:     pot_calc = builder.create_potential_calculator()
+rank=4 L38:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=4 L39:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/builder.py", line 166, in create_potential_calculator
+rank=5 L27:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 258, in create_new_calculation
+rank=5 L28:     self._dft = DFT.from_parameters(
+rank=5 L29:                 ^^^^^^^^^^^^^^^^^^^^
+rank=5 L30:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/calculation.py", line 158, in from_parameters
+rank=5 L31:     return cls(
+rank=5 L32:            ^^^^
+rank=5 L33:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/calculation.py", line 135, in __init__
+rank=5 L34:     _components = params.create_dft_calculation_components(
+rank=5 L35:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=5 L36:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/dft.py", line 996, in create_dft_calculation_components
+rank=5 L37:     pot_calc = builder.create_potential_calculator()
+rank=5 L38:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=5 L39:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/builder.py", line 166, in create_potential_calculator
+rank=5 L40:     self.create_poisson_solver(extensions),
+rank=5 L41:     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=5 L42:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/builder.py", line 143, in create_poisson_solver
+rank=5 L43:     ps = make_poisson_solver(pw,
+rank=7 L30:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/calculation.py", line 158, in from_parameters
+rank=7 L31:     return cls(
+rank=7 L32:            ^^^^
+rank=7 L33:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/calculation.py", line 135, in __init__
+rank=7 L34:     _components = params.create_dft_calculation_components(
+rank=7 L35:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=7 L36:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/dft.py", line 996, in create_dft_calculation_components
+rank=7 L37:     pot_calc = builder.create_potential_calculator()
+rank=7 L38:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=7 L39:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/builder.py", line 166, in create_potential_calculator
+rank=7 L40:     self.create_poisson_solver(extensions),
+rank=7 L41:     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=7 L42:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/builder.py", line 143, in create_poisson_solver
+rank=7 L43:     ps = make_poisson_solver(pw,
+rank=7 L44:          ^^^^^^^^^^^^^^^^^^^^^^^
+rank=2 L32:            ^^^^
+rank=2 L33:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/calculation.py", line 135, in __init__
+rank=2 L34:     _components = params.create_dft_calculation_components(
+rank=2 L35:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=2 L36:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/dft.py", line 996, in create_dft_calculation_components
+rank=2 L37:     pot_calc = builder.create_potential_calculator()
+rank=2 L38:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=2 L39:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/builder.py", line 166, in create_potential_calculator
+rank=2 L40:     self.create_poisson_solver(extensions),
+rank=2 L41:     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=2 L42:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/builder.py", line 143, in create_poisson_solver
+rank=2 L43:     ps = make_poisson_solver(pw,
+rank=3 L41:     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=3 L42:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/builder.py", line 143, in create_poisson_solver
+rank=3 L43:     ps = make_poisson_solver(pw,
+rank=3 L44:          ^^^^^^^^^^^^^^^^^^^^^^^
+rank=3 L45:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/poisson.py", line 32, in make_poisson_solver
+rank=3 L46:     return DipoleLayerPWPoissonSolver(ps, grid, **kwargs)
+rank=3 L47:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=3 L48:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/poisson.py", line 201, in __init__
+rank=3 L49:     assert grid.pbc_c.sum() == 2
+rank=3 L50:            ^^^^^^^^^^^^^^^^^^^^^
+rank=3 L51: AssertionError
+rank=4 L40:     self.create_poisson_solver(extensions),
+rank=4 L41:     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=4 L42:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/builder.py", line 143, in create_poisson_solver
+rank=4 L43:     ps = make_poisson_solver(pw,
+rank=4 L44:          ^^^^^^^^^^^^^^^^^^^^^^^
+rank=4 L45:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/poisson.py", line 32, in make_poisson_solver
+rank=4 L46:     return DipoleLayerPWPoissonSolver(ps, grid, **kwargs)
+rank=4 L47:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=4 L48:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/poisson.py", line 201, in __init__
+rank=4 L49:     assert grid.pbc_c.sum() == 2
+rank=4 L50:            ^^^^^^^^^^^^^^^^^^^^^
+rank=5 L44:          ^^^^^^^^^^^^^^^^^^^^^^^
+rank=5 L45:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/poisson.py", line 32, in make_poisson_solver
+rank=5 L46:     return DipoleLayerPWPoissonSolver(ps, grid, **kwargs)
+rank=5 L47:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=5 L48:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/poisson.py", line 201, in __init__
+rank=5 L49:     assert grid.pbc_c.sum() == 2
+rank=5 L50:            ^^^^^^^^^^^^^^^^^^^^^
+rank=5 L51: AssertionError
+rank=7 L45:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/poisson.py", line 32, in make_poisson_solver
+rank=7 L46:     return DipoleLayerPWPoissonSolver(ps, grid, **kwargs)
+rank=7 L47:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=7 L48:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/poisson.py", line 201, in __init__
+rank=7 L49:     assert grid.pbc_c.sum() == 2
+rank=7 L50:            ^^^^^^^^^^^^^^^^^^^^^
+rank=7 L51: AssertionError
+rank=2 L44:          ^^^^^^^^^^^^^^^^^^^^^^^
+rank=2 L45:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/poisson.py", line 32, in make_poisson_solver
+rank=2 L46:     return DipoleLayerPWPoissonSolver(ps, grid, **kwargs)
+rank=2 L47:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=2 L48:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/poisson.py", line 201, in __init__
+rank=2 L49:     assert grid.pbc_c.sum() == 2
+rank=2 L50:            ^^^^^^^^^^^^^^^^^^^^^
+rank=2 L51: AssertionError
+rank=4 L51: AssertionError
+rank=1 L00: Traceback (most recent call last):
+rank=1 L01:   File "/home/ubuntu/miniconda/envs/q-chem/bin/gpaw", line 8, in <module>
+rank=1 L02:     sys.exit(main())
+rank=1 L03:              ^^^^^^
+rank=1 L04:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/main.py", line 138, in main
+rank=0 L01:   File "/home/ubuntu/miniconda/envs/q-chem/bin/gpaw", line 8, in <module>
+rank=0 L02:     sys.exit(main())
+rank=0 L03:              ^^^^^^
+rank=0 L04:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/main.py", line 138, in main
+rank=0 L05:     ase_main('gpaw', 'GPAW command-line tool', __version__,
+rank=0 L06:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/cli/main.py", line 106, in main
+rank=0 L07:     f(args)
+rank=0 L08:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/python.py", line 48, in run
+rank=0 L09:     runpy.run_path(args.arguments[0], run_name='__main__')
+rank=0 L10:   File "<frozen runpy>", line 287, in run_path
+rank=0 L11:   File "<frozen runpy>", line 98, in _run_module_code
+GPAW CLEANUP (node 3): <class 'AssertionError'> occurred.  Calling MPI_Abort!
+GPAW CLEANUP (node 5): <class 'AssertionError'> occurred.  Calling MPI_Abort!
+GPAW CLEANUP (node 7): <class 'AssertionError'> occurred.  Calling MPI_Abort!
+GPAW CLEANUP (node 4): <class 'AssertionError'> occurred.  Calling MPI_Abort!
+GPAW CLEANUP (node 2): <class 'AssertionError'> occurred.  Calling MPI_Abort!
+rank=0 L12:   File "<frozen runpy>", line 88, in _run_code
+rank=0 L13:   File "conv.py", line 59, in <module>
+rank=0 L14:     e = float(at.get_potential_energy())
+rank=0 L15:               ^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=0 L16:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/atoms.py", line 1971, in get_potential_energy
+rank=0 L17:     energy = self._calc.get_potential_energy(self)
+rank=0 L18:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=0 L19:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 292, in get_potential_energy
+rank=0 L20:     return self.calculate_property(atoms,
+rank=0 L21:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=0 L22:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 215, in calculate_property
+rank=0 L23:     for _ in self.iconverge(atoms, need_wfs=need_wfs):
+rank=0 L24:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=0 L25:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 153, in iconverge
+rank=0 L26:     self.create_new_calculation(atoms)
+rank=0 L27:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 258, in create_new_calculation
+rank=0 L28:     self._dft = DFT.from_parameters(
+rank=0 L29:                 ^^^^^^^^^^^^^^^^^^^^
+rank=0 L30:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/calculation.py", line 158, in from_parameters
+rank=0 L31:     return cls(
+rank=0 L32:            ^^^^
+rank=0 L33:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/calculation.py", line 135, in __init__
+rank=0 L34:     _components = params.create_dft_calculation_components(
+rank=0 L35:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=0 L36:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/dft.py", line 996, in create_dft_calculation_components
+rank=0 L37:     pot_calc = builder.create_potential_calculator()
+rank=0 L38:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=0 L39:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/builder.py", line 166, in create_potential_calculator
+rank=0 L40:     self.create_poisson_solver(extensions),
+rank=0 L41:     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=0 L42:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/builder.py", line 143, in create_poisson_solver
+rank=0 L43:     ps = make_poisson_solver(pw,
+rank=0 L44:          ^^^^^^^^^^^^^^^^^^^^^^^
+rank=0 L45:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/poisson.py", line 32, in make_poisson_solver
+rank=0 L46:     return DipoleLayerPWPoissonSolver(ps, grid, **kwargs)
+rank=0 L47:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=0 L48:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/poisson.py", line 201, in __init__
+rank=0 L49:     assert grid.pbc_c.sum() == 2
+rank=0 L50:            ^^^^^^^^^^^^^^^^^^^^^
+rank=0 L51: AssertionError
+rank=1 L05:     ase_main('gpaw', 'GPAW command-line tool', __version__,
+rank=1 L06:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/cli/main.py", line 106, in main
+rank=1 L07:     f(args)
+rank=1 L08:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/python.py", line 48, in run
+rank=1 L09:     runpy.run_path(args.arguments[0], run_name='__main__')
+GPAW CLEANUP (node 0): <class 'AssertionError'> occurred.  Calling MPI_Abort!
+rank=1 L10:   File "<frozen runpy>", line 287, in run_path
+rank=1 L11:   File "<frozen runpy>", line 98, in _run_module_code
+rank=1 L12:   File "<frozen runpy>", line 88, in _run_code
+rank=1 L13:   File "conv.py", line 59, in <module>
+rank=1 L14:     e = float(at.get_potential_energy())
+rank=1 L15:               ^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=1 L16:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/atoms.py", line 1971, in get_potential_energy
+rank=1 L17:     energy = self._calc.get_potential_energy(self)
+rank=1 L18:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=1 L19:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 292, in get_potential_energy
+rank=1 L20:     return self.calculate_property(atoms,
+rank=1 L21:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=1 L22:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 215, in calculate_property
+rank=1 L23:     for _ in self.iconverge(atoms, need_wfs=need_wfs):
+rank=1 L24:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=1 L25:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 153, in iconverge
+rank=1 L26:     self.create_new_calculation(atoms)
+rank=1 L27:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 258, in create_new_calculation
+rank=1 L28:     self._dft = DFT.from_parameters(
+rank=1 L29:                 ^^^^^^^^^^^^^^^^^^^^
+rank=1 L30:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/calculation.py", line 158, in from_parameters
+rank=1 L31:     return cls(
+rank=1 L32:            ^^^^
+rank=1 L33:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/calculation.py", line 135, in __init__
+rank=1 L34:     _components = params.create_dft_calculation_components(
+rank=1 L35:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=1 L36:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/dft.py", line 996, in create_dft_calculation_components
+rank=1 L37:     pot_calc = builder.create_potential_calculator()
+rank=1 L38:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=1 L39:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/builder.py", line 166, in create_potential_calculator
+rank=1 L40:     self.create_poisson_solver(extensions),
+rank=1 L41:     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=1 L42:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/builder.py", line 143, in create_poisson_solver
+rank=1 L43:     ps = make_poisson_solver(pw,
+rank=1 L44:          ^^^^^^^^^^^^^^^^^^^^^^^
+rank=1 L45:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/poisson.py", line 32, in make_poisson_solver
+rank=1 L46:     return DipoleLayerPWPoissonSolver(ps, grid, **kwargs)
+rank=1 L47:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=1 L48:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/poisson.py", line 201, in __init__
+rank=1 L49:     assert grid.pbc_c.sum() == 2
+rank=1 L50:            ^^^^^^^^^^^^^^^^^^^^^
+rank=1 L51: AssertionError
+GPAW CLEANUP (node 1): <class 'AssertionError'> occurred.  Calling MPI_Abort!
+rank=6 L00: Traceback (most recent call last):
+rank=6 L01:   File "/home/ubuntu/miniconda/envs/q-chem/bin/gpaw", line 8, in <module>
+rank=6 L02:     sys.exit(main())
+rank=6 L03:              ^^^^^^
+rank=6 L04:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/main.py", line 138, in main
+rank=6 L05:     ase_main('gpaw', 'GPAW command-line tool', __version__,
+rank=6 L06:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/cli/main.py", line 106, in main
+rank=6 L07:     f(args)
+rank=6 L08:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/python.py", line 48, in run
+rank=6 L09:     runpy.run_path(args.arguments[0], run_name='__main__')
+rank=6 L10:   File "<frozen runpy>", line 287, in run_path
+rank=6 L11:   File "<frozen runpy>", line 98, in _run_module_code
+rank=6 L12:   File "<frozen runpy>", line 88, in _run_code
+rank=6 L13:   File "conv.py", line 59, in <module>
+rank=6 L14:     e = float(at.get_potential_energy())
+rank=6 L15:               ^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=6 L16:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/atoms.py", line 1971, in get_potential_energy
+rank=6 L17:     energy = self._calc.get_potential_energy(self)
+rank=6 L18:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=6 L19:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 292, in get_potential_energy
+rank=6 L20:     return self.calculate_property(atoms,
+rank=6 L21:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=6 L22:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 215, in calculate_property
+rank=6 L23:     for _ in self.iconverge(atoms, need_wfs=need_wfs):
+rank=6 L24:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=6 L25:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 153, in iconverge
+rank=6 L26:     self.create_new_calculation(atoms)
+rank=6 L27:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 258, in create_new_calculation
+rank=6 L28:     self._dft = DFT.from_parameters(
+rank=6 L29:                 ^^^^^^^^^^^^^^^^^^^^
+rank=6 L30:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/calculation.py", line 158, in from_parameters
+rank=6 L31:     return cls(
+rank=6 L32:            ^^^^
+rank=6 L33:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/calculation.py", line 135, in __init__
+rank=6 L34:     _components = params.create_dft_calculation_components(
+rank=6 L35:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=6 L36:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/dft.py", line 996, in create_dft_calculation_components
+rank=6 L37:     pot_calc = builder.create_potential_calculator()
+rank=6 L38:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=6 L39:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/builder.py", line 166, in create_potential_calculator
+rank=6 L40:     self.create_poisson_solver(extensions),
+rank=6 L41:     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=6 L42:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/builder.py", line 143, in create_poisson_solver
+rank=6 L43:     ps = make_poisson_solver(pw,
+rank=6 L44:          ^^^^^^^^^^^^^^^^^^^^^^^
+rank=6 L45:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/poisson.py", line 32, in make_poisson_solver
+rank=6 L46:     return DipoleLayerPWPoissonSolver(ps, grid, **kwargs)
+rank=6 L47:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=6 L48:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/poisson.py", line 201, in __init__
+rank=6 L49:     assert grid.pbc_c.sum() == 2
+rank=6 L50:            ^^^^^^^^^^^^^^^^^^^^^
+rank=6 L51: AssertionError
+GPAW CLEANUP (node 6): <class 'AssertionError'> occurred.  Calling MPI_Abort!
+--------------------------------------------------------------------------
+MPI_ABORT was invoked on rank 1 in communicator MPI_COMM_WORLD
+  Proc: [[4960,1],1]
+  Errorcode: 42
+
+NOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.
+You may or may not see output from other processes, depending on
+exactly when Open MPI kills them.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+prterun has exited due to process rank 4 with PID 0 on node ip-172-31-3-242 calling
+"abort". This may have caused other processes in the application to be
+terminated by signals sent by prterun (as reported here).
+--------------------------------------------------------------------------
+ rank=2 L00: Traceback (most recent call last):
+rank=2 L01:   File "/home/ubuntu/miniconda/envs/q-chem/bin/gpaw", line 8, in <module>
+rank=2 L02:     sys.exit(main())
+rank=2 L03:              ^^^^^^
+rank=2 L04:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/main.py", line 138, in main
+rank=2 L05:     ase_main('gpaw', 'GPAW command-line tool', __version__,
+rank=2 L06:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/cli/main.py", line 106, in main
+rank=2 L07:     f(args)
+rank=2 L08:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/python.py", line 48, in run
+rank=2 L09:     runpy.run_path(args.arguments[0], run_name='__main__')
+rank=2 L10:   File "<frozen runpy>", line 287, in run_path
+rank=2 L11:   File "<frozen runpy>", line 98, in _run_module_code
+rank=2 L12:   File "<frozen runpy>", line 88, in _run_code
+rank=2 L13:   File "conv.py", line 59, in <module>
+rank=2 L14:     e = float(at.get_potential_energy())
+rank=2 L15:               ^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=2 L16:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/atoms.py", line 1971, in get_potential_energy
+rank=2 L17:     energy = self._calc.get_potential_energy(self)
+rank=2 L18:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=2 L19:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 292, in get_potential_energy
+rank=2 L20:     return self.calculate_property(atoms,
+rank=2 L21:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=2 L22:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 215, in calculate_property
+rank=2 L23:     for _ in self.iconverge(atoms, need_wfs=need_wfs):
+rank=2 L24:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=2 L25:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 153, in iconverge
+rank=2 L26:     self.create_new_calculation(atoms)
+rank=2 L27:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 258, in create_new_calculation
+rank=0 L00: Traceback (most recent call last):
+rank=0 L01:   File "/home/ubuntu/miniconda/envs/q-chem/bin/gpaw", line 8, in <module>
+rank=0 L02:     sys.exit(main())
+rank=0 L03:              ^^^^^^
+rank=0 L04:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/main.py", line 138, in main
+rank=0 L05:     ase_main('gpaw', 'GPAW command-line tool', __version__,
+rank=2 L28:     self._dft = DFT.from_parameters(
+rank=2 L29:                 ^^^^^^^^^^^^^^^^^^^^
+rank=2 L30:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/calculation.py", line 158, in from_parameters
+rank=2 L31:     return cls(
+rank=2 L32:            ^^^^
+rank=2 L33:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/calculation.py", line 135, in __init__
+rank=2 L34:     _components = params.create_dft_calculation_components(
+rank=2 L35:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=2 L36:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/dft.py", line 996, in create_dft_calculation_components
+rank=2 L37:     pot_calc = builder.create_potential_calculator()
+rank=2 L38:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=2 L39:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/builder.py", line 166, in create_potential_calculator
+rank=2 L40:     self.create_poisson_solver(extensions),
+rank=2 L41:     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=2 L42:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/builder.py", line 143, in create_poisson_solver
+rank=2 L43:     ps = make_poisson_solver(pw,
+rank=2 L44:          ^^^^^^^^^^^^^^^^^^^^^^^
+rank=2 L45:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/poisson.py", line 32, in make_poisson_solver
+rank=2 L46:     return DipoleLayerPWPoissonSolver(ps, grid, **kwargs)
+rank=2 L47:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=2 L48:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/poisson.py", line 201, in __init__
+rank=2 L49:     assert grid.pbc_c.sum() == 2
+rank=2 L50:            ^^^^^^^^^^^^^^^^^^^^^
+rank=2 L51: AssertionError
+GPAW CLEANUP (node 2): <class 'AssertionError'> occurred.  Calling MPI_Abort!
+rank=0 L06:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/cli/main.py", line 106, in main
+rank=0 L07:     f(args)
+rank=0 L08:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/python.py", line 48, in run
+rank=0 L09:     runpy.run_path(args.arguments[0], run_name='__main__')
+rank=0 L10:   File "<frozen runpy>", line 287, in run_path
+rank=0 L11:   File "<frozen runpy>", line 98, in _run_module_code
+rank=0 L12:   File "<frozen runpy>", line 88, in _run_code
+rank=0 L13:   File "conv.py", line 59, in <module>
+rank=0 L14:     e = float(at.get_potential_energy())
+rank=0 L15:               ^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=0 L16:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/atoms.py", line 1971, in get_potential_energy
+rank=0 L17:     energy = self._calc.get_potential_energy(self)
+rank=0 L18:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=0 L19:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 292, in get_potential_energy
+rank=0 L20:     return self.calculate_property(atoms,
+rank=0 L21:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=0 L22:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 215, in calculate_property
+rank=0 L23:     for _ in self.iconverge(atoms, need_wfs=need_wfs):
+rank=0 L24:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=0 L25:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 153, in iconverge
+rank=0 L26:     self.create_new_calculation(atoms)
+rank=0 L27:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 258, in create_new_calculation
+rank=0 L28:     self._dft = DFT.from_parameters(
+rank=0 L29:                 ^^^^^^^^^^^^^^^^^^^^
+rank=0 L30:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/calculation.py", line 158, in from_parameters
+rank=0 L31:     return cls(
+rank=0 L32:            ^^^^
+rank=0 L33:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/calculation.py", line 135, in __init__
+rank=0 L34:     _components = params.create_dft_calculation_components(
+rank=0 L35:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=0 L36:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/dft.py", line 996, in create_dft_calculation_components
+rank=0 L37:     pot_calc = builder.create_potential_calculator()
+rank=0 L38:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=0 L39:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/builder.py", line 166, in create_potential_calculator
+rank=0 L40:     self.create_poisson_solver(extensions),
+rank=0 L41:     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=0 L42:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/builder.py", line 143, in create_poisson_solver
+rank=0 L43:     ps = make_poisson_solver(pw,
+rank=0 L44:          ^^^^^^^^^^^^^^^^^^^^^^^
+rank=0 L45:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/poisson.py", line 32, in make_poisson_solver
+rank=0 L46:     return DipoleLayerPWPoissonSolver(ps, grid, **kwargs)
+rank=0 L47:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=0 L48:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/poisson.py", line 201, in __init__
+rank=0 L49:     assert grid.pbc_c.sum() == 2
+rank=0 L50:            ^^^^^^^^^^^^^^^^^^^^^
+rank=0 L51: AssertionError
+GPAW CLEANUP (node 0): <class 'AssertionError'> occurred.  Calling MPI_Abort!
+rank=5 L00: Traceback (most recent call last):
+rank=5 L01:   File "/home/ubuntu/miniconda/envs/q-chem/bin/gpaw", line 8, in <module>
+rank=5 L02:     sys.exit(main())
+rank=5 L03:              ^^^^^^
+rank=5 L04:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/main.py", line 138, in main
+rank=5 L05:     ase_main('gpaw', 'GPAW command-line tool', __version__,
+rank=5 L06:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/cli/main.py", line 106, in main
+rank=5 L07:     f(args)
+rank=5 L08:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/python.py", line 48, in run
+rank=5 L09:     runpy.run_path(args.arguments[0], run_name='__main__')
+rank=5 L10:   File "<frozen runpy>", line 287, in run_path
+rank=5 L11:   File "<frozen runpy>", line 98, in _run_module_code
+rank=5 L12:   File "<frozen runpy>", line 88, in _run_code
+rank=5 L13:   File "conv.py", line 59, in <module>
+rank=5 L14:     e = float(at.get_potential_energy())
+rank=5 L15:               ^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=5 L16:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/atoms.py", line 1971, in get_potential_energy
+rank=5 L17:     energy = self._calc.get_potential_energy(self)
+rank=5 L18:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=5 L19:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 292, in get_potential_energy
+rank=5 L20:     return self.calculate_property(atoms,
+rank=5 L21:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=5 L22:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 215, in calculate_property
+rank=5 L23:     for _ in self.iconverge(atoms, need_wfs=need_wfs):
+rank=5 L24:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=5 L25:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 153, in iconverge
+rank=5 L26:     self.create_new_calculation(atoms)
+rank=5 L27:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 258, in create_new_calculation
+rank=5 L28:     self._dft = DFT.from_parameters(
+rank=5 L29:                 ^^^^^^^^^^^^^^^^^^^^
+rank=5 L30:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/calculation.py", line 158, in from_parameters
+rank=5 L31:     return cls(
+rank=5 L32:            ^^^^
+rank=5 L33:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/calculation.py", line 135, in __init__
+rank=5 L34:     _components = params.create_dft_calculation_components(
+rank=5 L35:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=5 L36:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/dft.py", line 996, in create_dft_calculation_components
+rank=5 L37:     pot_calc = builder.create_potential_calculator()
+rank=5 L38:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=5 L39:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/builder.py", line 166, in create_potential_calculator
+rank=5 L40:     self.create_poisson_solver(extensions),
+rank=5 L41:     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=5 L42:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/builder.py", line 143, in create_poisson_solver
+rank=5 L43:     ps = make_poisson_solver(pw,
+rank=5 L44:          ^^^^^^^^^^^^^^^^^^^^^^^
+rank=5 L45:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/poisson.py", line 32, in make_poisson_solver
+rank=5 L46:     return DipoleLayerPWPoissonSolver(ps, grid, **kwargs)
+rank=5 L47:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=5 L48:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/poisson.py", line 201, in __init__
+rank=5 L49:     assert grid.pbc_c.sum() == 2
+rank=5 L50:            ^^^^^^^^^^^^^^^^^^^^^
+rank=5 L51: AssertionError
+GPAW CLEANUP (node 5): <class 'AssertionError'> occurred.  Calling MPI_Abort!
+rank=3 L00: Traceback (most recent call last):
+rank=3 L01:   File "/home/ubuntu/miniconda/envs/q-chem/bin/gpaw", line 8, in <module>
+rank=3 L02:     sys.exit(main())
+rank=3 L03:              ^^^^^^
+rank=3 L04:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/main.py", line 138, in main
+rank=3 L05:     ase_main('gpaw', 'GPAW command-line tool', __version__,
+rank=3 L06:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/cli/main.py", line 106, in main
+rank=3 L07:     f(args)
+rank=3 L08:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/python.py", line 48, in run
+rank=7 L00: Traceback (most recent call last):
+rank=7 L01:   File "/home/ubuntu/miniconda/envs/q-chem/bin/gpaw", line 8, in <module>
+rank=3 L09:     runpy.run_path(args.arguments[0], run_name='__main__')
+rank=3 L10:   File "<frozen runpy>", line 287, in run_path
+rank=3 L11:   File "<frozen runpy>", line 98, in _run_module_code
+rank=3 L12:   File "<frozen runpy>", line 88, in _run_code
+rank=7 L02:     sys.exit(main())
+rank=7 L03:              ^^^^^^
+rank=3 L13:   File "conv.py", line 59, in <module>
+rank=3 L14:     e = float(at.get_potential_energy())
+rank=3 L15:               ^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=7 L04:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/main.py", line 138, in main
+rank=7 L05:     ase_main('gpaw', 'GPAW command-line tool', __version__,
+rank=7 L06:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/cli/main.py", line 106, in main
+rank=3 L16:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/atoms.py", line 1971, in get_potential_energy
+rank=3 L17:     energy = self._calc.get_potential_energy(self)
+rank=3 L18:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=7 L07:     f(args)
+rank=7 L08:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/python.py", line 48, in run
+rank=7 L09:     runpy.run_path(args.arguments[0], run_name='__main__')
+rank=3 L19:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 292, in get_potential_energy
+rank=3 L20:     return self.calculate_property(atoms,
+rank=3 L21:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=7 L10:   File "<frozen runpy>", line 287, in run_path
+rank=7 L11:   File "<frozen runpy>", line 98, in _run_module_code
+rank=7 L12:   File "<frozen runpy>", line 88, in _run_code
+rank=7 L13:   File "conv.py", line 59, in <module>
+rank=3 L22:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 215, in calculate_property
+rank=3 L23:     for _ in self.iconverge(atoms, need_wfs=need_wfs):
+rank=3 L24:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=3 L25:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 153, in iconverge
+rank=7 L14:     e = float(at.get_potential_energy())
+rank=7 L15:               ^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=7 L16:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/atoms.py", line 1971, in get_potential_energy
+rank=3 L26:     self.create_new_calculation(atoms)
+rank=3 L27:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 258, in create_new_calculation
+rank=3 L28:     self._dft = DFT.from_parameters(
+rank=3 L29:                 ^^^^^^^^^^^^^^^^^^^^
+rank=7 L17:     energy = self._calc.get_potential_energy(self)
+rank=7 L18:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=7 L19:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 292, in get_potential_energy
+rank=7 L20:     return self.calculate_property(atoms,
+rank=3 L30:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/calculation.py", line 158, in from_parameters
+rank=3 L31:     return cls(
+rank=3 L32:            ^^^^
+rank=3 L33:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/calculation.py", line 135, in __init__
+rank=7 L21:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=7 L22:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 215, in calculate_property
+rank=7 L23:     for _ in self.iconverge(atoms, need_wfs=need_wfs):
+rank=3 L34:     _components = params.create_dft_calculation_components(
+rank=3 L35:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=3 L36:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/dft.py", line 996, in create_dft_calculation_components
+rank=7 L24:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=7 L25:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 153, in iconverge
+rank=7 L26:     self.create_new_calculation(atoms)
+rank=7 L27:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 258, in create_new_calculation
+rank=3 L37:     pot_calc = builder.create_potential_calculator()
+rank=3 L38:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=3 L39:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/builder.py", line 166, in create_potential_calculator
+rank=7 L28:     self._dft = DFT.from_parameters(
+rank=7 L29:                 ^^^^^^^^^^^^^^^^^^^^
+rank=7 L30:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/calculation.py", line 158, in from_parameters
+rank=3 L40:     self.create_poisson_solver(extensions),
+rank=3 L41:     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=3 L42:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/builder.py", line 143, in create_poisson_solver
+rank=7 L31:     return cls(
+rank=7 L32:            ^^^^
+rank=7 L33:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/calculation.py", line 135, in __init__
+rank=3 L43:     ps = make_poisson_solver(pw,
+rank=3 L44:          ^^^^^^^^^^^^^^^^^^^^^^^
+rank=3 L45:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/poisson.py", line 32, in make_poisson_solver
+rank=3 L46:     return DipoleLayerPWPoissonSolver(ps, grid, **kwargs)
+rank=7 L34:     _components = params.create_dft_calculation_components(
+rank=7 L35:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=7 L36:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/dft.py", line 996, in create_dft_calculation_components
+rank=7 L37:     pot_calc = builder.create_potential_calculator()
+rank=3 L47:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=3 L48:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/poisson.py", line 201, in __init__
+rank=3 L49:     assert grid.pbc_c.sum() == 2
+rank=3 L50:            ^^^^^^^^^^^^^^^^^^^^^
+rank=7 L38:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=7 L39:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/builder.py", line 166, in create_potential_calculator
+rank=7 L40:     self.create_poisson_solver(extensions),
+rank=3 L51: AssertionError
+rank=7 L41:     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=7 L42:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/builder.py", line 143, in create_poisson_solver
+rank=7 L43:     ps = make_poisson_solver(pw,
+rank=7 L44:          ^^^^^^^^^^^^^^^^^^^^^^^
+rank=7 L45:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/poisson.py", line 32, in make_poisson_solver
+rank=7 L46:     return DipoleLayerPWPoissonSolver(ps, grid, **kwargs)
+rank=7 L47:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=7 L48:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/poisson.py", line 201, in __init__
+rank=7 L49:     assert grid.pbc_c.sum() == 2
+rank=7 L50:            ^^^^^^^^^^^^^^^^^^^^^
+rank=7 L51: AssertionError
+rank=1 L00: Traceback (most recent call last):
+rank=1 L01:   File "/home/ubuntu/miniconda/envs/q-chem/bin/gpaw", line 8, in <module>
+rank=1 L02:     sys.exit(main())
+rank=1 L03:              ^^^^^^
+rank=1 L04:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/main.py", line 138, in main
+rank=1 L05:     ase_main('gpaw', 'GPAW command-line tool', __version__,
+rank=1 L06:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/cli/main.py", line 106, in main
+rank=1 L07:     f(args)
+rank=1 L08:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/python.py", line 48, in run
+rank=1 L09:     runpy.run_path(args.arguments[0], run_name='__main__')
+rank=1 L10:   File "<frozen runpy>", line 287, in run_path
+rank=1 L11:   File "<frozen runpy>", line 98, in _run_module_code
+rank=1 L12:   File "<frozen runpy>", line 88, in _run_code
+rank=1 L13:   File "conv.py", line 59, in <module>
+rank=1 L14:     e = float(at.get_potential_energy())
+rank=1 L15:               ^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=1 L16:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/atoms.py", line 1971, in get_potential_energy
+rank=1 L17:     energy = self._calc.get_potential_energy(self)
+rank=1 L18:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=1 L19:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 292, in get_potential_energy
+rank=1 L20:     return self.calculate_property(atoms,
+rank=1 L21:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=1 L22:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 215, in calculate_property
+rank=1 L23:     for _ in self.iconverge(atoms, need_wfs=need_wfs):
+rank=1 L24:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=1 L25:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 153, in iconverge
+rank=1 L26:     self.create_new_calculation(atoms)
+rank=1 L27:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 258, in create_new_calculation
+rank=1 L28:     self._dft = DFT.from_parameters(
+rank=1 L29:                 ^^^^^^^^^^^^^^^^^^^^
+rank=1 L30:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/calculation.py", line 158, in from_parameters
+rank=1 L31:     return cls(
+rank=1 L32:            ^^^^
+rank=1 L33:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/calculation.py", line 135, in __init__
+rank=1 L34:     _components = params.create_dft_calculation_components(
+rank=1 L35:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=1 L36:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/dft.py", line 996, in create_dft_calculation_components
+rank=1 L37:     pot_calc = builder.create_potential_calculator()
+rank=1 L38:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=1 L39:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/builder.py", line 166, in create_potential_calculator
+rank=1 L40:     self.create_poisson_solver(extensions),
+rank=1 L41:     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=1 L42:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/builder.py", line 143, in create_poisson_solver
+rank=1 L43:     ps = make_poisson_solver(pw,
+rank=1 L44:          ^^^^^^^^^^^^^^^^^^^^^^^
+rank=1 L45:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/poisson.py", line 32, in make_poisson_solver
+rank=1 L46:     return DipoleLayerPWPoissonSolver(ps, grid, **kwargs)
+rank=1 L47:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=1 L48:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/poisson.py", line 201, in __init__
+rank=1 L49:     assert grid.pbc_c.sum() == 2
+rank=1 L50:            ^^^^^^^^^^^^^^^^^^^^^
+rank=1 L51: AssertionError
+GPAW CLEANUP (node 3): <class 'AssertionError'> occurred.  Calling MPI_Abort!
+GPAW CLEANUP (node 7): <class 'AssertionError'> occurred.  Calling MPI_Abort!
+GPAW CLEANUP (node 1): <class 'AssertionError'> occurred.  Calling MPI_Abort!
+rank=4 L00: Traceback (most recent call last):
+rank=4 L01:   File "/home/ubuntu/miniconda/envs/q-chem/bin/gpaw", line 8, in <module>
+rank=4 L02:     sys.exit(main())
+rank=4 L03:              ^^^^^^
+rank=4 L04:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/main.py", line 138, in main
+rank=4 L05:     ase_main('gpaw', 'GPAW command-line tool', __version__,
+rank=4 L06:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/cli/main.py", line 106, in main
+rank=4 L07:     f(args)
+rank=4 L08:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/python.py", line 48, in run
+rank=4 L09:     runpy.run_path(args.arguments[0], run_name='__main__')
+rank=4 L10:   File "<frozen runpy>", line 287, in run_path
+rank=4 L11:   File "<frozen runpy>", line 98, in _run_module_code
+rank=4 L12:   File "<frozen runpy>", line 88, in _run_code
+rank=4 L13:   File "conv.py", line 59, in <module>
+rank=4 L14:     e = float(at.get_potential_energy())
+rank=4 L15:               ^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=4 L16:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/atoms.py", line 1971, in get_potential_energy
+rank=4 L17:     energy = self._calc.get_potential_energy(self)
+rank=4 L18:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=4 L19:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 292, in get_potential_energy
+rank=4 L20:     return self.calculate_property(atoms,
+rank=4 L21:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=4 L22:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 215, in calculate_property
+rank=4 L23:     for _ in self.iconverge(atoms, need_wfs=need_wfs):
+rank=4 L24:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=4 L25:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 153, in iconverge
+rank=4 L26:     self.create_new_calculation(atoms)
+rank=4 L27:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 258, in create_new_calculation
+rank=4 L28:     self._dft = DFT.from_parameters(
+rank=4 L29:                 ^^^^^^^^^^^^^^^^^^^^
+rank=4 L30:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/calculation.py", line 158, in from_parameters
+rank=4 L31:     return cls(
+rank=4 L32:            ^^^^
+rank=4 L33:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/calculation.py", line 135, in __init__
+rank=4 L34:     _components = params.create_dft_calculation_components(
+rank=4 L35:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=4 L36:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/dft.py", line 996, in create_dft_calculation_components
+rank=4 L37:     pot_calc = builder.create_potential_calculator()
+rank=4 L38:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=4 L39:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/builder.py", line 166, in create_potential_calculator
+rank=4 L40:     self.create_poisson_solver(extensions),
+rank=4 L41:     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=4 L42:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/builder.py", line 143, in create_poisson_solver
+rank=4 L43:     ps = make_poisson_solver(pw,
+rank=4 L44:          ^^^^^^^^^^^^^^^^^^^^^^^
+rank=4 L45:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/poisson.py", line 32, in make_poisson_solver
+rank=4 L46:     return DipoleLayerPWPoissonSolver(ps, grid, **kwargs)
+rank=4 L47:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=4 L48:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/poisson.py", line 201, in __init__
+rank=4 L49:     assert grid.pbc_c.sum() == 2
+rank=4 L50:            ^^^^^^^^^^^^^^^^^^^^^
+rank=4 L51: AssertionError
+rank=6 L00: Traceback (most recent call last):
+rank=6 L01:   File "/home/ubuntu/miniconda/envs/q-chem/bin/gpaw", line 8, in <module>
+GPAW CLEANUP (node 4): <class 'AssertionError'> occurred.  Calling MPI_Abort!
+rank=6 L02:     sys.exit(main())
+rank=6 L03:              ^^^^^^
+rank=6 L04:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/main.py", line 138, in main
+rank=6 L05:     ase_main('gpaw', 'GPAW command-line tool', __version__,
+rank=6 L06:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/cli/main.py", line 106, in main
+rank=6 L07:     f(args)
+rank=6 L08:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/python.py", line 48, in run
+rank=6 L09:     runpy.run_path(args.arguments[0], run_name='__main__')
+rank=6 L10:   File "<frozen runpy>", line 287, in run_path
+rank=6 L11:   File "<frozen runpy>", line 98, in _run_module_code
+rank=6 L12:   File "<frozen runpy>", line 88, in _run_code
+rank=6 L13:   File "conv.py", line 59, in <module>
+rank=6 L14:     e = float(at.get_potential_energy())
+rank=6 L15:               ^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=6 L16:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/atoms.py", line 1971, in get_potential_energy
+rank=6 L17:     energy = self._calc.get_potential_energy(self)
+rank=6 L18:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=6 L19:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 292, in get_potential_energy
+rank=6 L20:     return self.calculate_property(atoms,
+rank=6 L21:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=6 L22:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 215, in calculate_property
+rank=6 L23:     for _ in self.iconverge(atoms, need_wfs=need_wfs):
+rank=6 L24:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=6 L25:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 153, in iconverge
+rank=6 L26:     self.create_new_calculation(atoms)
+rank=6 L27:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/ase_interface.py", line 258, in create_new_calculation
+rank=6 L28:     self._dft = DFT.from_parameters(
+rank=6 L29:                 ^^^^^^^^^^^^^^^^^^^^
+rank=6 L30:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/calculation.py", line 158, in from_parameters
+rank=6 L31:     return cls(
+rank=6 L32:            ^^^^
+rank=6 L33:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/calculation.py", line 135, in __init__
+rank=6 L34:     _components = params.create_dft_calculation_components(
+rank=6 L35:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=6 L36:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/dft.py", line 996, in create_dft_calculation_components
+rank=6 L37:     pot_calc = builder.create_potential_calculator()
+rank=6 L38:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=6 L39:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/builder.py", line 166, in create_potential_calculator
+rank=6 L40:     self.create_poisson_solver(extensions),
+rank=6 L41:     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=6 L42:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/builder.py", line 143, in create_poisson_solver
+rank=6 L43:     ps = make_poisson_solver(pw,
+rank=6 L44:          ^^^^^^^^^^^^^^^^^^^^^^^
+rank=6 L45:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/poisson.py", line 32, in make_poisson_solver
+rank=6 L46:     return DipoleLayerPWPoissonSolver(ps, grid, **kwargs)
+rank=6 L47:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rank=6 L48:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/new/pw/poisson.py", line 201, in __init__
+rank=6 L49:     assert grid.pbc_c.sum() == 2
+rank=6 L50:            ^^^^^^^^^^^^^^^^^^^^^
+rank=6 L51: AssertionError
+GPAW CLEANUP (node 6): <class 'AssertionError'> occurred.  Calling MPI_Abort!
+--------------------------------------------------------------------------
+MPI_ABORT was invoked on rank 2 in communicator MPI_COMM_WORLD
+  Proc: [[49644,1],2]
+  Errorcode: 42
+
+NOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.
+You may or may not see output from other processes, depending on
+exactly when Open MPI kills them.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+prterun has exited due to process rank 2 with PID 0 on node ip-172-31-3-242 calling
+"abort". This may have caused other processes in the application to be
+terminated by signals sent by prterun (as reported here).
+--------------------------------------------------------------------------
+ skip zpe_bulkH_0
+zpe_gbH_0: ZPE = 0.1044 eV, modes (meV) [np.float64(54.0), np.float64(97.0), np.float64(111.8)]
+rank=1 L00: Traceback (most recent call last):
+rank=1 L01:   File "/home/ubuntu/miniconda/envs/q-chem/bin/gpaw", line 8, in <module>
+rank=1 L02:     sys.exit(main())
+rank=1 L03:              ^^^^^^
+rank=1 L04:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/main.py", line 138, in main
+rank=1 L05:     ase_main('gpaw', 'GPAW command-line tool', __version__,
+rank=1 L06:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/cli/main.py", line 106, in main
+rank=1 L07:     f(args)
+rank=1 L08:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/python.py", line 48, in run
+rank=1 L09:     runpy.run_path(args.arguments[0], run_name='__main__')
+rank=1 L10:   File "<frozen runpy>", line 287, in run_path
+rank=1 L11:   File "<frozen runpy>", line 98, in _run_module_code
+rank=1 L12:   File "<frozen runpy>", line 88, in _run_code
+rank=1 L13:   File "conv.py", line 80, in <module>
+rank=1 L14:     en = vib.get_energies()                       # eV, complex for imaginary modes
+rank=1 L15:          ^^^^^^^^^^^^^^^^^^
+rank=1 L16:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/vibrations/vibrations.py", line 466, in get_energies
+rank=1 L17:     return self.get_vibrations(
+rank=1 L18:            ^^^^^^^^^^^^^^^^^^^^
+rank=1 L19:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/vibrations/vibrations.py", line 451, in get_vibrations
+rank=1 L20:     self.read(method, direction, **kw)
+rank=1 L21:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/vibrations/vibrations.py", line 364, in read
+rank=1 L22:     fplus = disp_plus.forces()
+rank=1 L23:             ^^^^^^^^^^^^^^^^^^
+rank=1 L24:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/vibrations/vibrations.py", line 52, in forces
+rank=1 L25:     return self._cached['forces'].copy()
+rank=1 L26:            ~~~~~~~~~~~~^^^^^^^^^^
+rank=3 L00: Traceback (most recent call last):
+rank=3 L01:   File "/home/ubuntu/miniconda/envs/q-chem/bin/gpaw", line 8, in <module>
+rank=3 L02:     sys.exit(main())
+rank=3 L03:              ^^^^^^
+rank=3 L04:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/main.py", line 138, in main
+rank=3 L05:     ase_main('gpaw', 'GPAW command-line tool', __version__,
+rank=3 L06:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/cli/main.py", line 106, in main
+rank=3 L07:     f(args)
+rank=3 L08:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/python.py", line 48, in run
+rank=3 L09:     runpy.run_path(args.arguments[0], run_name='__main__')
+rank=3 L10:   File "<frozen runpy>", line 287, in run_path
+rank=3 L11:   File "<frozen runpy>", line 98, in _run_module_code
+rank=3 L12:   File "<frozen runpy>", line 88, in _run_code
+rank=3 L13:   File "conv.py", line 80, in <module>
+rank=3 L14:     en = vib.get_energies()                       # eV, complex for imaginary modes
+rank=3 L15:          ^^^^^^^^^^^^^^^^^^
+rank=3 L16:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/vibrations/vibrations.py", line 466, in get_energies
+rank=3 L17:     return self.get_vibrations(
+rank=3 L18:            ^^^^^^^^^^^^^^^^^^^^
+rank=3 L19:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/vibrations/vibrations.py", line 451, in get_vibrations
+rank=3 L20:     self.read(method, direction, **kw)
+rank=3 L21:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/vibrations/vibrations.py", line 364, in read
+rank=3 L22:     fplus = disp_plus.forces()
+rank=3 L23:             ^^^^^^^^^^^^^^^^^^
+rank=3 L24:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/vibrations/vibrations.py", line 52, in forces
+rank=3 L25:     return self._cached['forces'].copy()
+rank=3 L26:            ~~~~~~~~~~~~^^^^^^^^^^
+rank=3 L27: TypeError: 'NoneType' object is not subscriptable
+rank=1 L27: TypeError: 'NoneType' object is not subscriptable
+GPAW CLEANUP (node 1): <class 'TypeError'> occurred.  Calling MPI_Abort!
+GPAW CLEANUP (node 3): <class 'TypeError'> occurred.  Calling MPI_Abort!
+rank=2 L00: Traceback (most recent call last):
+rank=2 L01:   File "/home/ubuntu/miniconda/envs/q-chem/bin/gpaw", line 8, in <module>
+rank=2 L02:     sys.exit(main())
+rank=2 L03:              ^^^^^^
+rank=2 L04:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/main.py", line 138, in main
+rank=2 L05:     ase_main('gpaw', 'GPAW command-line tool', __version__,
+rank=2 L06:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/cli/main.py", line 106, in main
+rank=2 L07:     f(args)
+rank=2 L08:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/gpaw/cli/python.py", line 48, in run
+rank=2 L09:     runpy.run_path(args.arguments[0], run_name='__main__')
+rank=2 L10:   File "<frozen runpy>", line 287, in run_path
+rank=2 L11:   File "<frozen runpy>", line 98, in _run_module_code
+rank=2 L12:   File "<frozen runpy>", line 88, in _run_code
+rank=2 L13:   File "conv.py", line 80, in <module>
+rank=2 L14:     en = vib.get_energies()                       # eV, complex for imaginary modes
+rank=2 L15:          ^^^^^^^^^^^^^^^^^^
+rank=2 L16:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/vibrations/vibrations.py", line 466, in get_energies
+rank=2 L17:     return self.get_vibrations(
+rank=2 L18:            ^^^^^^^^^^^^^^^^^^^^
+rank=2 L19:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/vibrations/vibrations.py", line 451, in get_vibrations
+rank=2 L20:     self.read(method, direction, **kw)
+rank=2 L21:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/vibrations/vibrations.py", line 364, in read
+rank=2 L22:     fplus = disp_plus.forces()
+rank=2 L23:             ^^^^^^^^^^^^^^^^^^
+rank=2 L24:   File "/home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/ase/vibrations/vibrations.py", line 52, in forces
+rank=2 L25:     return self._cached['forces'].copy()
+rank=2 L26:            ~~~~~~~~~~~~^^^^^^^^^^
+rank=2 L27: TypeError: 'NoneType' object is not subscriptable
+GPAW CLEANUP (node 2): <class 'TypeError'> occurred.  Calling MPI_Abort!
+--------------------------------------------------------------------------
+MPI_ABORT was invoked on rank 1 in communicator MPI_COMM_WORLD
+  Proc: [[17781,1],1]
+  Errorcode: 42
+
+NOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.
+You may or may not see output from other processes, depending on
+exactly when Open MPI kills them.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+prterun has exited due to process rank 3 with PID 0 on node ip-172-31-3-242 calling
+"abort". This may have caused other processes in the application to be
+terminated by signals sent by prterun (as reported here).
+--------------------------------------------------------------------------
+ e600_bulk: E = -324.987400 eV  kpts=[7, 6, 2]
+e600_gb: E = -323.775353 eV  kpts=[7, 6, 2]
+e600_bulkH_0: E = -328.125215 eV  kpts=[7, 6, 2]
+e600_gbH_0: E = -327.194841 eV  kpts=[7, 6, 2]
+e600_gb_k1: E = -323.793726 eV  kpts=[7, 6, 1]
+e600_gbH_0_k1: E = -327.212562 eV  kpts=[7, 6, 1]
+e600_gb_cr: E = -317.885466 eV  kpts=[7, 6, 1]
+e600_gbH_0_cr: E = -321.823779 eV  kpts=[7, 6, 1]
+k35_bulk: E = -324.693650 eV  kpts=[9, 8, 2]
+k35_gb: E = -323.491537 eV  kpts=[9, 8, 2]
+k35_bulkH_0: E = -327.820382 eV  kpts=[9, 8, 2]
+k35_gbH_0: E = -326.902693 eV  kpts=[9, 8, 2]
+k35_gb_k1: E = -323.515172 eV  kpts=[9, 8, 1]
+k35_gbH_0_k1: E = -326.922165 eV  kpts=[9, 8, 1]
+k35_gb_cr: E = -317.608828 eV  kpts=[9, 8, 1]
+k35_gbH_0_cr: E = -321.540511 eV  kpts=[9, 8, 1]
+dip_gbH_0_cr: E = -321.517670 eV  kpts=[7, 6, 1]
+dip_gb_cr: E = -317.585660 eV  kpts=[7, 6, 1]

@@ -1,0 +1,290 @@
+{
+  "zpe_bulkH_0": {
+    "ZPE": 0.19402407167788993,
+    "modes_meV": [
+      70.58,
+      151.73,
+      165.74
+    ],
+    "H_index": [
+      36
+    ],
+    "delta": 0.01
+  },
+  "zpe_gbH_0": {
+    "ZPE": 0.10439785449904647,
+    "modes_meV": [
+      -53.97,
+      97.01,
+      111.78
+    ],
+    "H_index": [
+      36
+    ],
+    "delta": 0.01
+  },
+  "zpe_gbH_0_cr": {
+    "ZPE": 0.08473440781186163,
+    "modes_meV": [
+      -74.2,
+      52.61,
+      116.85
+    ],
+    "H_index": [
+      36
+    ],
+    "delta": 0.01
+  },
+  "e600_bulk": {
+    "E": -324.98740047452117,
+    "geom": "bulk_relaxed.xyz",
+    "ecut": 600.0,
+    "kd": 25.0,
+    "kpts": [
+      7,
+      6,
+      2
+    ],
+    "slab": false,
+    "dipole": false,
+    "mag": 78.28136548461472
+  },
+  "e600_gb": {
+    "E": -323.77535294853186,
+    "geom": "gb_relaxed.xyz",
+    "ecut": 600.0,
+    "kd": 25.0,
+    "kpts": [
+      7,
+      6,
+      2
+    ],
+    "slab": false,
+    "dipole": false,
+    "mag": 78.88503783088416
+  },
+  "e600_bulkH_0": {
+    "E": -328.1252153788228,
+    "geom": "bulkH_0_relaxed.xyz",
+    "ecut": 600.0,
+    "kd": 25.0,
+    "kpts": [
+      7,
+      6,
+      2
+    ],
+    "slab": false,
+    "dipole": false,
+    "mag": 78.79985595806785
+  },
+  "e600_gbH_0": {
+    "E": -327.1948413081762,
+    "geom": "gbH_0_relaxed.xyz",
+    "ecut": 600.0,
+    "kd": 25.0,
+    "kpts": [
+      7,
+      6,
+      2
+    ],
+    "slab": false,
+    "dipole": false,
+    "mag": 78.85842067832664
+  },
+  "e600_gb_k1": {
+    "E": -323.79372610969295,
+    "geom": "gb_relaxed.xyz",
+    "ecut": 600.0,
+    "kd": 25.0,
+    "kpts": [
+      7,
+      6,
+      1
+    ],
+    "slab": true,
+    "dipole": false,
+    "mag": 78.9945805313431
+  },
+  "e600_gbH_0_k1": {
+    "E": -327.21256228007445,
+    "geom": "gbH_0_relaxed.xyz",
+    "ecut": 600.0,
+    "kd": 25.0,
+    "kpts": [
+      7,
+      6,
+      1
+    ],
+    "slab": true,
+    "dipole": false,
+    "mag": 78.9805658694159
+  },
+  "e600_gb_cr": {
+    "E": -317.88546618301086,
+    "geom": "gb_cr_relaxed.xyz",
+    "ecut": 600.0,
+    "kd": 25.0,
+    "kpts": [
+      7,
+      6,
+      1
+    ],
+    "slab": true,
+    "dipole": false,
+    "mag": 82.61015556114792
+  },
+  "e600_gbH_0_cr": {
+    "E": -321.8237786079543,
+    "geom": "gbH_0_cr_relaxed.xyz",
+    "ecut": 600.0,
+    "kd": 25.0,
+    "kpts": [
+      7,
+      6,
+      1
+    ],
+    "slab": true,
+    "dipole": false,
+    "mag": 82.48348224983793
+  },
+  "k35_bulk": {
+    "E": -324.6936497214183,
+    "geom": "bulk_relaxed.xyz",
+    "ecut": 500.0,
+    "kd": 35.0,
+    "kpts": [
+      9,
+      8,
+      2
+    ],
+    "slab": false,
+    "dipole": false,
+    "mag": 78.2828927260052
+  },
+  "k35_gb": {
+    "E": -323.49153669114975,
+    "geom": "gb_relaxed.xyz",
+    "ecut": 500.0,
+    "kd": 35.0,
+    "kpts": [
+      9,
+      8,
+      2
+    ],
+    "slab": false,
+    "dipole": false,
+    "mag": 78.82466442351188
+  },
+  "k35_bulkH_0": {
+    "E": -327.82038216488684,
+    "geom": "bulkH_0_relaxed.xyz",
+    "ecut": 500.0,
+    "kd": 35.0,
+    "kpts": [
+      9,
+      8,
+      2
+    ],
+    "slab": false,
+    "dipole": false,
+    "mag": 78.73854030026934
+  },
+  "k35_gbH_0": {
+    "E": -326.9026928387413,
+    "geom": "gbH_0_relaxed.xyz",
+    "ecut": 500.0,
+    "kd": 35.0,
+    "kpts": [
+      9,
+      8,
+      2
+    ],
+    "slab": false,
+    "dipole": false,
+    "mag": 78.78106661450032
+  },
+  "k35_gb_k1": {
+    "E": -323.51517167013486,
+    "geom": "gb_relaxed.xyz",
+    "ecut": 500.0,
+    "kd": 35.0,
+    "kpts": [
+      9,
+      8,
+      1
+    ],
+    "slab": true,
+    "dipole": false,
+    "mag": 78.94895517860844
+  },
+  "k35_gbH_0_k1": {
+    "E": -326.9221651509826,
+    "geom": "gbH_0_relaxed.xyz",
+    "ecut": 500.0,
+    "kd": 35.0,
+    "kpts": [
+      9,
+      8,
+      1
+    ],
+    "slab": true,
+    "dipole": false,
+    "mag": 78.90005391659503
+  },
+  "k35_gb_cr": {
+    "E": -317.6088283809258,
+    "geom": "gb_cr_relaxed.xyz",
+    "ecut": 500.0,
+    "kd": 35.0,
+    "kpts": [
+      9,
+      8,
+      1
+    ],
+    "slab": true,
+    "dipole": false,
+    "mag": 82.59708565138838
+  },
+  "k35_gbH_0_cr": {
+    "E": -321.5405108761872,
+    "geom": "gbH_0_cr_relaxed.xyz",
+    "ecut": 500.0,
+    "kd": 35.0,
+    "kpts": [
+      9,
+      8,
+      1
+    ],
+    "slab": true,
+    "dipole": false,
+    "mag": 82.45828460691082
+  },
+  "dip_gbH_0_cr": {
+    "E": -321.51766968777935,
+    "geom": "gbH_0_cr_relaxed.xyz",
+    "ecut": 500.0,
+    "kd": 25.0,
+    "kpts": [
+      7,
+      6,
+      1
+    ],
+    "slab": true,
+    "dipole": true,
+    "mag": 82.48260428436879
+  },
+  "dip_gb_cr": {
+    "E": -317.5856600772111,
+    "geom": "gb_cr_relaxed.xyz",
+    "ecut": 500.0,
+    "kd": 25.0,
+    "kpts": [
+      7,
+      6,
+      1
+    ],
+    "slab": true,
+    "dipole": true,
+    "mag": 82.61372176792398
+  }
+}

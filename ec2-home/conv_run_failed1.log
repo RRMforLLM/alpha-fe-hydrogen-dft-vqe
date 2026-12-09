@@ -1,0 +1,80 @@
+usage: gpaw [-h] [--version] [-T] [-P N]
+            {help,run,info,test,dos,gpw,completion,atom,diag,python,sbatch,dataset,plot-dataset,basis,plot-basis,symmetry,install-data}
+            ...
+gpaw: error: unrecognized arguments: --slab --dipole
+usage: gpaw [-h] [--version] [-T] [-P N]
+            {help,run,info,test,dos,gpw,completion,atom,diag,python,sbatch,dataset,plot-dataset,basis,plot-basis,symmetry,install-data}
+            ...
+gpaw: error: unrecognized arguments: --slab --dipole
+usage: gpaw [-h] [--version] [-T] [-P N]
+            {help,run,info,test,dos,gpw,completion,atom,diag,python,sbatch,dataset,plot-dataset,basis,plot-basis,symmetry,install-data}
+            ...
+gpaw: error: unrecognized arguments: --slab --dipole
+usage: gpaw [-h] [--version] [-T] [-P N]
+            {help,run,info,test,dos,gpw,completion,atom,diag,python,sbatch,dataset,plot-dataset,basis,plot-basis,symmetry,install-data}
+            ...
+gpaw: error: unrecognized arguments: --slab --dipole
+usage: gpaw [-h] [--version] [-T] [-P N]
+            {help,run,info,test,dos,gpw,completion,atom,diag,python,sbatch,dataset,plot-dataset,basis,plot-basis,symmetry,install-data}
+            ...
+gpaw: error: unrecognized arguments: --slab --dipole
+usage: gpaw [-h] [--version] [-T] [-P N]
+            {help,run,info,test,dos,gpw,completion,atom,diag,python,sbatch,dataset,plot-dataset,basis,plot-basis,symmetry,install-data}
+            ...
+gpaw: error: unrecognized arguments: --slab --dipole
+usage: gpaw [-h] [--version] [-T] [-P N]
+            {help,run,info,test,dos,gpw,completion,atom,diag,python,sbatch,dataset,plot-dataset,basis,plot-basis,symmetry,install-data}
+            ...
+gpaw: error: unrecognized arguments: --slab --dipole
+usage: gpaw [-h] [--version] [-T] [-P N]
+            {help,run,info,test,dos,gpw,completion,atom,diag,python,sbatch,dataset,plot-dataset,basis,plot-basis,symmetry,install-data}
+            ...
+gpaw: error: unrecognized arguments: --slab --dipole
+--------------------------------------------------------------------------
+prterun detected that one or more processes exited with non-zero status,
+thus causing the job to be terminated. The first process to do so was:
+
+   Process name: [prterun-ip-172-31-3-242-30993@1,0]
+   Exit code:    2
+--------------------------------------------------------------------------
+usage: gpaw [-h] [--version] [-T] [-P N]
+            {help,run,info,test,dos,gpw,completion,atom,diag,python,sbatch,dataset,plot-dataset,basis,plot-basis,symmetry,install-data}
+            ...
+gpaw: error: unrecognized arguments: --slab --dipole
+usage: gpaw [-h] [--version] [-T] [-P N]
+            {help,run,info,test,dos,gpw,completion,atom,diag,python,sbatch,dataset,plot-dataset,basis,plot-basis,symmetry,install-data}
+            ...
+usage: gpaw [-h] [--version] [-T] [-P N]
+            {help,run,info,test,dos,gpw,completion,atom,diag,python,sbatch,dataset,plot-dataset,basis,plot-basis,symmetry,install-data}
+            ...
+gpaw: error: unrecognized arguments: --slab --dipole
+usage: gpaw [-h] [--version] [-T] [-P N]
+            {help,run,info,test,dos,gpw,completion,atom,diag,python,sbatch,dataset,plot-dataset,basis,plot-basis,symmetry,install-data}
+            ...
+gpaw: error: unrecognized arguments: --slab --dipole
+gpaw: error: unrecognized arguments: --slab --dipole
+usage: gpaw [-h] [--version] [-T] [-P N]
+            {help,run,info,test,dos,gpw,completion,atom,diag,python,sbatch,dataset,plot-dataset,basis,plot-basis,symmetry,install-data}
+            ...
+gpaw: error: unrecognized arguments: --slab --dipole
+usage: gpaw [-h] [--version] [-T] [-P N]
+            {help,run,info,test,dos,gpw,completion,atom,diag,python,sbatch,dataset,plot-dataset,basis,plot-basis,symmetry,install-data}
+            ...
+gpaw: error: unrecognized arguments: --slab --dipole
+usage: gpaw [-h] [--version] [-T] [-P N]
+            {help,run,info,test,dos,gpw,completion,atom,diag,python,sbatch,dataset,plot-dataset,basis,plot-basis,symmetry,install-data}
+            ...
+gpaw: error: unrecognized arguments: --slab --dipole
+usage: gpaw [-h] [--version] [-T] [-P N]
+            {help,run,info,test,dos,gpw,completion,atom,diag,python,sbatch,dataset,plot-dataset,basis,plot-basis,symmetry,install-data}
+            ...
+gpaw: error: unrecognized arguments: --slab --dipole
+[warn] Epoll MOD(4) on fd 24 failed. Old events were 6; read change was 2 (del); write change was 0 (none); close change was 0 (none): Bad file descriptor
+--------------------------------------------------------------------------
+prterun detected that one or more processes exited with non-zero status,
+thus causing the job to be terminated. The first process to do so was:
+
+   Process name: [prterun-ip-172-31-3-242-31044@1,0]
+   Exit code:    2
+--------------------------------------------------------------------------
+zpe_bulkH_0: ZPE = 0.1940 eV, modes (meV) [np.float64(70.6), np.float64(151.7), np.float64(165.7)]

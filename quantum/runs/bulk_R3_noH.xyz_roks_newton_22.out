@@ -1,0 +1,4 @@
+WARN: Even tempered Gaussians are generated as DF auxbasis for  Fe
+WARN: HOMO -0.0274523052059996 >= LUMO -0.0271457802442122
+output file: bulk_R3_noH_roks_newton_2S22.log
+RESULT {"xyz": "bulk_R3_noH.xyz", "variant": "roks_newton", "spin": 22, "e_tot": -864.3486911640199, "converged": true, "e_sep": -863.8196, "bind_eV": -14.397303893333726, "s2": 132.0, "minutes": 518.7126590291659}

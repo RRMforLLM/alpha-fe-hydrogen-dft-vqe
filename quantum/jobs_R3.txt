@@ -1,0 +1,16 @@
+gb_R3_H.xyz roks_newton 21
+gb_R3_H.xyz roks_newton 23
+gb_R3_H.xyz roks_newton 19
+gb_R3_H.xyz roks_newton 25
+bulk_R3_H.xyz roks_newton 25
+bulk_R3_H.xyz roks_newton 27
+bulk_R3_H.xyz roks_newton 23
+bulk_R3_H.xyz roks_newton 29
+gb_R3_noH.xyz roks_newton 22
+gb_R3_noH.xyz roks_newton 24
+gb_R3_noH.xyz roks_newton 20
+gb_R3_noH.xyz roks_newton 26
+bulk_R3_noH.xyz roks_newton 26
+bulk_R3_noH.xyz roks_newton 28
+bulk_R3_noH.xyz roks_newton 24
+bulk_R3_noH.xyz roks_newton 30

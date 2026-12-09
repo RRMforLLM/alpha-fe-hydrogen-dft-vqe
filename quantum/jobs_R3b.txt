@@ -1,0 +1,4 @@
+bulk_R3_H.xyz roks_newton 21
+bulk_R3_H.xyz roks_newton 19
+gb_R3_noH.xyz roks_newton 18
+bulk_R3_noH.xyz roks_newton 22

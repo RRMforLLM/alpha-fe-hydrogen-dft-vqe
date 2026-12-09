@@ -1,0 +1,9 @@
+02:05:21 start bulk_R3_H.xyz roks_newton 21
+02:05:21 start bulk_R3_H.xyz roks_newton 19
+02:05:21 start gb_R3_noH.xyz roks_newton 18
+02:05:21 start bulk_R3_noH.xyz roks_newton 22
+09:46:37 done gb_R3_noH.xyz roks_newton 18 rc=0
+10:21:04 done bulk_R3_H.xyz roks_newton 21 rc=0
+10:44:05 done bulk_R3_noH.xyz roks_newton 22 rc=0
+12:48:21 done bulk_R3_H.xyz roks_newton 19 rc=0
+ALLDONE 0
