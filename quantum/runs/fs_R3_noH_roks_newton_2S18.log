@@ -1,0 +1,201 @@
+#INFO: **** input file is /home/ubuntu/quantum/scf_sweep.py ****
+#!/usr/bin/env python
+"""HANDOFF Step 1: SCF variants for a cluster.  python scf_sweep.py <xyz> <variant> <2S>
+
+Variants: roks_atom | uks_atom | rohf_then_roks | roks_newton
+Writes <tag>.chk (mean field, for AVAS later) and appends one JSON line to results.jsonl.
+Accept only converged=True AND E clearly below the separated-atom sum (bind_eV < 0, a few eV).
+"""
+import sys, json, time, os
+from pyscf import gto, dft, scf
+from ase.io import read
+
+E_ATOM = {"Fe": -123.4028, "H": -0.4994}          # Ha, ccECP + ccecp-cc-pvdz (CLAUDE.md §5)
+HA2EV = 27.211386
+
+xyz, variant, spin = sys.argv[1], sys.argv[2], int(sys.argv[3])
+tag = f"{os.path.basename(xyz).removesuffix('.xyz')}_{variant}_2S{spin}"
+a = read(xyz)
+syms = a.get_chemical_symbols()
+e_sep = sum(E_ATOM[s] for s in syms)
+mol = gto.M(atom=[(s, tuple(p)) for s, p in zip(syms, a.positions)],
+            basis="ccecp-cc-pvdz", ecp="ccecp", spin=spin, verbose=4,
+            max_memory=3000, output=f"{tag}.log")
+
+dm0 = None
+if variant == "roks_atom":
+    mf = dft.ROKS(mol).density_fit(); mf.init_guess = "atom"
+    mf.level_shift = 0.5; mf.diis_start_cycle = 6   # no damp: PySCF ROHF has no Fock damping
+elif variant == "uks_atom":                     # no smearing (collapses to S=0)
+    mf = dft.UKS(mol).density_fit(); mf.init_guess = "atom"; mf.level_shift = 0.5
+elif variant == "rohf_then_roks":
+    hf = scf.ROHF(mol).density_fit(); hf.init_guess = "atom"; hf.level_shift = 0.5
+    hf.max_cycle = 200; hf.kernel()
+    dm0 = hf.make_rdm1()
+    mf = dft.ROKS(mol).density_fit(); mf.level_shift = 0.3
+elif variant == "roks_newton":
+    mf = dft.ROKS(mol).density_fit(); mf.xc = "pbe"; mf.init_guess = "atom"
+    mf = mf.newton()
+else:
+    sys.exit(f"unknown variant {variant}")
+
+mf.xc = "pbe"; mf.max_cycle = 300; mf.conv_tol = 1e-7
+mf.chkfile = f"{tag}.chk"
+t0 = time.time()
+e = mf.kernel(dm0)
+s2 = mf.spin_square()[0] if hasattr(mf, "spin_square") else None
+rec = dict(xyz=xyz, variant=variant, spin=spin, e_tot=e, converged=bool(mf.converged),
+           e_sep=e_sep, bind_eV=(e - e_sep) * HA2EV, s2=s2, minutes=(time.time() - t0) / 60)
+print("RESULT", json.dumps(rec))
+with open("results.jsonl", "a") as f:
+    f.write(json.dumps(rec) + "\n")
+#INFO: ******************** input file end ********************
+
+
+System: uname_result(system='Linux', node='ip-172-31-3-242', release='7.0.0-1018-aws', version='#19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026', machine='x86_64')  Threads 1
+Python 3.12.14 | packaged by Anaconda, Inc. | (main, Aug 27 2026, 14:46:43) [GCC 14.3.0]
+numpy 2.5.4  scipy 1.18.0  h5py 3.16.0
+Date: Wed Dec  9 22:26:28 2026
+PySCF version 2.14.0
+PySCF path  /home/ubuntu/miniconda/envs/q-chem/lib/python3.12/site-packages/pyscf
+
+[CONFIG] conf_file None
+[INPUT] verbose = 4
+[INPUT] num. atoms = 4
+[INPUT] num. electrons = 64
+[INPUT] charge = 0
+[INPUT] spin (= nelec alpha-beta = 2S) = 18
+[INPUT] symmetry False subgroup None
+[INPUT] Mole.unit = angstrom
+[INPUT] Symbol           X                Y                Z      unit          X                Y                Z       unit  Magmom
+[INPUT]  1 Fe     0.836199860000   1.628271980000  -0.687897410000 AA    1.580188720800   3.076988098503  -1.299937706698 Bohr   0.0
+[INPUT]  2 Fe     0.836199860000  -0.833410100000  -0.687898460000 AA    1.580188720800  -1.574916838446  -1.299939690910 Bohr   0.0
+[INPUT]  3 Fe    -1.173753920000   0.651345790000   0.382801820000 AA   -2.218073446435   1.230865155488   0.723390599785 Bohr   0.0
+[INPUT]  4 Fe    -1.173753920000  -1.810334350000   0.382798320000 AA   -2.218073446435  -3.421036115393   0.723383985744 Bohr   0.0
+
+nuclear repulsion = 302.074952028046
+number of shells = 48
+number of NR pGTOs = 1128
+number of NR cGTOs = 152
+basis = ccecp-cc-pvdz
+ecp = ccecp
+CPU time:         0.65
+
+
+
+
+******** <class 'pyscf.soscf.newton_ah.SecondOrderDFROKS'> ********
+method = SecondOrderDFROKS
+initial guess = atom
+damping factor = 0
+level_shift factor = 0
+DIIS = <class 'pyscf.scf.diis.CDIIS'>
+diis_start_cycle = 1
+diis_space = 8
+diis_damp = 0
+SCF conv_tol = 1e-07
+SCF conv_tol_grad = None
+SCF max_cycles = 300
+direct_scf = False
+chkfile to save SCF result = fs_R3_noH_roks_newton_2S18.chk
+max_memory 3000 MB (current use 98 MB)
+num. doubly occ = 23  num. singly occ = 18
+XC library pyscf.dft.libxc version 7.1.2
+    S. Lehtola, C. Steigemann, M. J. T. Oliveira, and M. A. L. Marques,  SoftwareX 7, 1–5 (2018)
+XC functionals = pbe
+    J. P. Perdew, K. Burke, and M. Ernzerhof,  Phys. Rev. Lett. 77, 3865 (1996)
+    J. P. Perdew, K. Burke, and M. Ernzerhof,  Phys. Rev. Lett. 78, 1396 (1997)
+    J. P. Perdew, K. Burke, and M. Ernzerhof,  Phys. Rev. Lett. 77, 3865 (1996)
+    J. P. Perdew, K. Burke, and M. Ernzerhof,  Phys. Rev. Lett. 78, 1396 (1997)
+radial grids: 
+    Treutler-Ahlrichs [JCP 102, 346 (1995); DOI:10.1063/1.469408] (M4) radial grids
+    
+becke partition: Becke, JCP 88, 2547 (1988); DOI:10.1063/1.454033
+pruning grids: <function nwchem_prune at 0x76a7ebad8220>
+grids dens level: 3
+symmetrized grids: False
+atomic radii adjust function: <function treutler_atomic_radii_adjust at 0x76a7ebad8180>
+small_rho_cutoff = 0
+******** <class 'pyscf.df.df_jk.DFROKS'> Newton solver flags ********
+SCF tol = 1e-07
+conv_tol_grad = None
+max. SCF cycles = 300
+direct_scf = False
+chkfile to save SCF result = fs_R3_noH_roks_newton_2S18.chk
+max_cycle_inner = 12
+max_stepsize = 0.05
+ah_start_tol = 1e+09
+ah_level_shift = 0
+ah_conv_tol = 1e-12
+ah_lindep = 1e-14
+ah_start_cycle = 1
+ah_max_cycle = 40
+ah_grad_trust_region = 2.5
+kf_interval = 4
+kf_trust_region = 5
+canonicalization = True
+max_memory 3000 MB (current use 98 MB)
+Set conv_tol_grad to 0.000316228
+Initial guess from the superposition of atomic densities.
+Spherically averaged atomic HF for {'Fe'}
+
+
+******** <class 'pyscf.scf.atom_hf.AtomSphAverageRHF'> ********
+method = AtomSphAverageRHF
+initial guess = minao
+damping factor = 0
+level_shift factor = 0
+DIIS = <class 'pyscf.scf.diis.CDIIS'>
+diis_start_cycle = 1
+diis_space = 8
+diis_damp = 0
+SCF conv_tol = 1e-09
+SCF conv_tol_grad = None
+SCF max_cycles = 50
+direct_scf = True
+direct_scf_tol = 1e-13
+chkfile to save SCF result = /tmp/tmpmjpaj8xh
+max_memory 3000 MB (current use 102 MB)
+atom = Fe
+Set gradient conv threshold to 3.16228e-05
+Initial guess from minao.
+init E= -121.577278594257
+cycle= 1 E= -119.941881509872  delta_E= 1.64  |g|=    0  |ddm|= 2.22
+cycle= 2 E= -118.959089581622  delta_E= 0.983  |g|=    0  |ddm|=  2.6
+cycle= 3 E= -121.711701220766  delta_E= -2.75  |g|=    0  |ddm|=  1.5
+cycle= 4 E= -121.766054929626  delta_E= -0.0544  |g|=    0  |ddm|= 0.303
+cycle= 5 E= -121.766168891956  delta_E= -0.000114  |g|=    0  |ddm|= 0.0354
+cycle= 6 E= -121.766205890646  delta_E= -3.7e-05  |g|=    0  |ddm|= 0.00618
+cycle= 7 E= -121.766206432614  delta_E= -5.42e-07  |g|=    0  |ddm|= 0.000944
+cycle= 8 E= -121.766206432849  delta_E= -2.35e-10  |g|=    0  |ddm|= 3.01e-05
+Extra cycle  E= -121.766206432841  delta_E= 8.46e-12  |g|=    0  |ddm|= 6.28e-06
+Atomic HF for atom  Fe  converged. SCF energy = -121.766206432841
+
+tot grids = 83616
+ETB for Fe: l = 0, exps = 0.051646 * 2^n , n = 0..10
+ETB for Fe: l = 1, exps = 0.060700320691080376 * 2^n , n = 0..10
+ETB for Fe: l = 2, exps = 0.071342 * 2^n , n = 0..10
+ETB for Fe: l = 3, exps = 0.11128393907478294 * 2^n , n = 0..10
+ETB for Fe: l = 4, exps = 0.173588 * 2^n , n = 0..9
+ETB for Fe: l = 5, exps = 0.7673683862239831 * 2^n , n = 0..4
+ETB for Fe: l = 6, exps = 3.392252 * 2^n , n = 0..0
+
+WARN: Even tempered Gaussians are generated as DF auxbasis for  Fe
+
+  HOMO = -0.0275013285374826  LUMO = -0.0121155007953253  gap/eV = 0.41867
+Initial guess E= -490.618143670878  |g|= 3.55825
+macro= 0  E= -493.324672727337  delta_E= -2.70653  |g|= 0.76245  3 KF 15 JK
+macro= 1  E= -493.715768542166  delta_E= -0.391096  |g|= 0.11874  3 KF 19 JK
+macro= 2  E= -493.736781030657  delta_E= -0.0210125  |g|= 0.0515073  4 KF 21 JK
+macro= 3  E= -493.739483859376  delta_E= -0.00270283  |g|= 0.0255651  3 KF 15 JK
+macro= 4  E= -493.740250028455  delta_E= -0.000766169  |g|= 0.0202463  3 KF 14 JK
+macro= 5  E= -493.741935366637  delta_E= -0.00168534  |g|= 0.0209667  2 KF 8 JK
+macro= 6  E= -493.741353691818  delta_E= 0.000581675  |g|= 0.0148025  3 KF 16 JK
+macro= 7  E= -493.742371294269  delta_E= -0.0010176  |g|= 0.0111713  3 KF 13 JK
+macro= 8  E= -493.742962680117  delta_E= -0.000591386  |g|= 0.00292283  4 KF 17 JK
+macro= 9  E= -493.742970500781  delta_E= -7.82066e-06  |g|= 0.000266663  3 KF 17 JK
+macro= 10  E= -493.742970728836  delta_E= -2.28054e-07  |g|= 0.000192826  1 KF 9 JK
+macro= 11  E= -493.742970825743  delta_E= -9.69075e-08  |g|= 0.000177079  1 KF 5 JK
+Canonicalize SCF orbitals
+macro X = 12  E=-493.742970825743  |g|= 0.000177079  total 34 KF 182 JK
+converged SCF energy = -493.742970825743

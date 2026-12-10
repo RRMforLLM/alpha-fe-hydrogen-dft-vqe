@@ -1,0 +1,102 @@
+/Users/ricardo/miniconda3/envs/h-emb/lib/python3.14/site-packages/scipy/sparse/linalg/_dsolve/linsolve.py:653: SparseEfficiencyWarning: splu converted its input to CSC format
+  return splu(A).solve
+/Users/ricardo/miniconda3/envs/h-emb/lib/python3.14/site-packages/scipy/sparse/linalg/_matfuncs.py:706: SparseEfficiencyWarning: spsolve is more efficient when sparse b is in the CSC matrix format
+  return spsolve(Q, P)
+{
+ "ham": "vqeham_bulk_R2_H_roks_newton_2S15.npz",
+ "e_ref": -490.27528405172353,
+ "e_casci": -490.2806425813063,
+ "e_vqe": -490.2806412304651,
+ "corr_mHa": -5.358529582792926,
+ "delta_vqe_eV": -0.14577625860802595,
+ "cost": {
+  "n_cx": 598,
+  "n_1q": 1060,
+  "depth": 991,
+  "n_pauli": 361,
+  "n_qwc_groups": 73
+ },
+ "sigma_mHa_vs_shots_per_term": {
+  "1000": 23.1584,
+  "10000": 7.3233,
+  "100000": 2.3158,
+  "1000000": 0.7323
+ },
+ "shots_needed": {
+  "1.0mHa": {
+   "per_term": 536310,
+   "total": 193071600
+  },
+  "0.1mHa": {
+   "per_term": 53630962,
+   "total": 19307146320
+  }
+ },
+ "gate_noise": {
+  "0.0001": {
+   "E_theta": -490.1295284640178,
+   "E_ref_circuit": -490.27525825072786,
+   "bias_mHa": 151.11276644728378,
+   "delta_noisy_eV": 3.9662115587168616,
+   "post_E": -490.2377149095653,
+   "post_kept": 0.9612958412538894,
+   "post_bias_mHa": 42.92632089982362,
+   "post_ref_bias_mHa": -1.4210854715202004e-09,
+   "post_delta_eV": 1.022308428956942
+  },
+  "0.0003": {
+   "E_theta": -489.8397347214438,
+   "E_ref_circuit": -490.2752066484313,
+   "bias_mHa": 440.90650902131756,
+   "delta_noisy_eV": 11.851900948283529,
+   "post_E": -490.14977978663796,
+   "post_kept": 0.8893862893740523,
+   "post_bias_mHa": 130.86144382714338,
+   "post_ref_bias_mHa": -1.4210854715202004e-09,
+   "post_delta_eV": 3.41514500188969
+  },
+  "0.001": {
+   "E_theta": -488.9455684439479,
+   "E_ref_circuit": -490.27502603721774,
+   "bias_mHa": 1335.0727865172303,
+   "delta_noisy_eV": 36.18340467340792,
+   "post_E": -489.82126808404274,
+   "post_kept": 0.6864141451408754,
+   "post_bias_mHa": 459.37314642236515,
+   "post_ref_bias_mHa": -1.4210854715202004e-09,
+   "post_delta_eV": 12.354403746725472
+  },
+  "0.003": {
+   "E_theta": -487.1943840050636,
+   "E_ref_circuit": -490.2745099779601,
+   "bias_mHa": 3086.257225401482,
+   "delta_noisy_eV": 83.83556039708071,
+   "post_E": -488.75477510678246,
+   "post_kept": 0.37020817336995243,
+   "post_bias_mHa": 1525.866123682647,
+   "post_ref_bias_mHa": -1.4210854715202004e-09,
+   "post_delta_eV": 41.37515581724422
+  },
+  "0.01": {
+   "E_theta": -485.26406918700553,
+   "E_ref_circuit": -490.2727034530036,
+   "bias_mHa": 5016.572043459575,
+   "delta_noisy_eV": 136.36210201277927,
+   "post_E": -486.0621510634998,
+   "post_kept": 0.1550471484609885,
+   "post_bias_mHa": 4218.490166965295,
+   "post_ref_bias_mHa": -1.4210854715202004e-09,
+   "post_delta_eV": 114.64518801188909
+  }
+ },
+ "reopt": {
+  "p2": 0.001,
+  "start": "theta*",
+  "objective": "post-selected",
+  "E": -489.8263327981524,
+  "bias_mHa": 454.30843231270046,
+  "evals": 167,
+  "seconds": 264.5,
+  "delta_noisy_eV": 12.21658585610774
+ }
+}

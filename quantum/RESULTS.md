@@ -9,7 +9,7 @@ HANDOFF Steps 1–3 are done for the R = 2.0 Å clusters. All numbers are **prel
 - **Corrected value:** ΔE_seg ≈ −0.284 + δE_corr ≈ **−0.38 to −0.21 eV**.
 - **Conclusion:** H still segregates to the GB. The correlation treated here does not overturn the DFT result.
 - **Update after Step 4 (R = 3 Å, 2026-12-08):** for the lowest state of each configuration, δE_corr is −0.04 to +0.13 eV (−0.16 to +0.27 eV over all matched pairs). Corrected ΔE_seg is about −0.32 to −0.15 eV, or −0.41 to −0.24 eV with ZPE. The 8-qubit correction (+0.01 eV) doesn't change with cluster size. Details below.
-- **VQE:** 8 qubits, UCCSD. It reproduces CASCI to within 0.002 mHa on both clusters (criterion: 1 mHa), so it passes as a workflow demonstration. As planned, it has no advantage over CASCI at this size.
+- **VQE:** 8 qubits, UCCSD. It reproduces CASCI to within 0.002 mHa on all six clusters (R = 2 and 3 Å) (criterion: 1 mHa), so it passes as a workflow demonstration. As planned, it has no advantage over CASCI at this size.
 
 ## Pipeline as implemented
 
@@ -69,6 +69,17 @@ At the GB the two configurations are degenerate at the ROKS level (8 meV apart),
 | bulk+H 2S=15 | 26 | 85 | 0.0014 mHa | 99.97% | −0.1458 eV |
 
 δE_corr from VQE is **+0.0126 eV**; CASCI at the same size gives +0.0134 eV.
+
+**R = 3 Å (2026-12-09, on the Mac, about 1 min per run):**
+
+| Cluster | Evals | E_CASCI − E_VQE | Correlation recovered | δ_VQE |
+|---|---|---|---|---|
+| GB+H 2S=19 (σ*-empty) | 113 | 0.0005 mHa | 99.99% | −0.1364 eV |
+| bulk+H 2S=21 (σ*-empty) | 113 | 0.0006 mHa | 99.99% | −0.1455 eV |
+| GB+H 2S=21 (σ*-like) | 85 | 0.0012 mHa | 99.98% | −0.1395 eV |
+| bulk+H 2S=23 (σ*-like) | 85 | 0.0015 mHa | 99.97% | −0.1480 eV |
+
+δE_corr from VQE is **+0.0091 eV** for the σ*-empty pair and **+0.0085 eV** for the σ*-like pair; CASCI gives +0.009 and +0.008. The Hamiltonians are in `runs/vqeham_*_R3_*.npz`.
 
 ## Step 4: larger clusters, R = 3.0 Å (2026-12-08)
 
@@ -144,3 +155,81 @@ Files: `runs/casci_results_R3.jsonl` (50 runs), `somo_hw.py`. The R = 3 Å `.chk
 - `runs/vqe_results.jsonl`: VQE results.
 - `runs/vqeham_*.npz`: 8-qubit Hamiltonians used for VQE.
 - `runs/ham_*.npz`: earlier Fe-centred and CAS(2,2) Hamiltonians. Superseded; kept for the record.
+
+## VQE off a perfect simulator (2026-12-09, for the talk)
+
+`noisy_vqe.py` on the main R = 2 Å pair (GB 17 / bulk 15). Results are in `runs/noisy_vqe_results.jsonl`; `runs/noisy_vqe_results_v0.jsonl` is an earlier GB-only run without post-selection. It needs `qiskit-aer`, now installed in `h-emb`. It doesn't change the physics; it shows why this runs on a simulator.
+
+**Circuit:** the optimized UCCSD (26 parameters), transpiled to {cx, rz, sx, x} at optimization level 3, has **598 CNOTs** and depth about 1000. The Hamiltonian has 361 Pauli terms, which fall into 73 qubit-wise commuting groups.
+
+**Shot noise** (analytic, each term measured separately):
+- σ = 24 mHa at 10³ shots per term; 0.77 mHa at 10⁶.
+- 1 mHa needs about 6×10⁵ shots per term, **≈ 2×10⁸ in total**.
+- δE_corr itself is only about 0.5 mHa (+0.013 eV), so resolving it needs about 0.1 mHa, **≈ 2×10¹⁰ shots**.
+- Grouping commuting terms cuts this by roughly 5×.
+
+**Gate noise** (depolarizing with error p on each CNOT and p/10 on each 1-qubit gate; exact density matrix; "post" = keep only the right (n_α, n_β) sector, i.e. discard shots with the wrong electron count):
+
+| p (CNOT) | GB bias, raw | GB bias, post | shots kept | bulk bias, post | δE_corr, post (exact +0.013 eV) |
+|---|---|---|---|---|---|
+| 1e-4 | 158 mHa | 46 mHa | 96% | 43 mHa | +0.09 eV |
+| 3e-4 | 462 | 139 | 89% | 131 | +0.24 eV |
+| 1e-3 | 1398 | 489 | 69% | 459 | **+0.81 eV** |
+| 3e-3 | 3228 | 1619 | 37% | 1526 | +2.6 eV |
+| 1e-2 | 5237 | 4446 | 15% | 4219 | +6.2 eV |
+
+- **The bias doesn't cancel in the GB − bulk difference.** At p = 1e-3, roughly today's hardware, the "correction" (+0.8 eV) is larger than ΔE_seg itself (−0.28 eV), so a hardware run would flip the conclusion.
+- The reference determinant (θ = 0) has no CNOTs after transpilation, so it is essentially unbiased. The whole error comes from the correlating part of the circuit.
+- **Re-optimizing under noise doesn't help.** COBYLA from θ*, with the post-selected objective at p = 1e-3, gains only 1–5 mHa in about 150 evaluations, and δE_corr stays at +0.91 eV.
+
+**Caveats:**
+- Depolarizing noise is a crude model.
+- No mitigation beyond post-selection: zero-noise extrapolation, PEC and better compilation weren't tried.
+- A hardware-efficient or adaptive ansatz (ADAPT-VQE) would need far fewer CNOTs.
+- The point stands for the talk: the correlation we want is a few mHa, and plain UCCSD on today's noise levels is off by hundreds.
+
+## Correlation on the free surface: W_sep and Rice–Wang potency (2026-12-10)
+
+**Clusters** (`cluster_cut.py` on `ec2-home/gbH_0_cr_relaxed.xyz`, the last frame of `gbH_0_cr.traj`, fmax 0.036): the surface H sits in a threefold site.
+- R = 2 Å: H + 3 Fe at 1.75–1.99 Å.
+- R = 3 Å: H + 4 Fe (the extra one at 3.00 Å).
+
+**SCF:** all 18 converged and every minimum is bracketed.
+
+| Cluster | Lowest 2S | Configuration | σ*-empty alternative |
+|---|---|---|---|
+| FS+H R = 2 Å | 13 | σ*-like (SOMO H 0.076) | 11, +51 meV (0.004) |
+| FS+H R = 3 Å | 15 | σ*-like (0.058) | 13, +0.26 eV (0.004) |
+| FS (no H) | 12 at R = 2 Å; 14 at R = 3 Å | | |
+
+The (2,5) signature holds here too: σ*-empty −1.02 to −1.19 eV, σ*-like −0.51 to −0.58 eV.
+
+**Cluster mean-field check:**
+- To-surface segregation: −0.90 eV (R = 2 Å) and −1.00 eV (R = 3 Å), against −0.80 eV from GPAW.
+- Potency: −0.66 and −0.74 eV, against −0.52 eV.
+- Same sign as GPAW, but the surface clusters overshoot. They are crude (3–4 Fe, no slab around them), so use them only as a double difference.
+
+**Correction.** With the H-centred space, the H-free terms are zero, so:
+- δ_potency = δ_FS+H − δ_GB+H.
+- δΔW_sep = δ_potency / A (1 eV ↔ 0.81 J/m²).
+- δ_segFS = δ_FS+H − δ_bulk+H.
+
+The configuration-matched pairs use the lowest state of each configuration.
+
+| Pair (FS / GB 2S) | (1,1) | (1,4) | (2,2) = 8 qubits | (2,5) | (3,8) |
+|---|---|---|---|---|---|
+| R = 2 Å σ*-empty (11 / 17) | −0.015 | −0.064 | −0.005 | +0.014 | +0.098 |
+| R = 2 Å σ*-like (13 / 19) | −0.018 | −0.064 | −0.007 | +0.033 | +0.045 |
+| R = 3 Å σ*-empty (13 / 19) | −0.015 | −0.065 | −0.004 | −0.016 | −0.019 |
+| R = 3 Å σ*-like (15 / 21) | −0.017 | −0.075 | −0.004 | +0.043 | +0.076 |
+
+δ_segFS at (3,8) is −0.055 to +0.17 eV.
+
+**VQE (8 qubits)** on FS R2 11 and 13, GB R2 19, and FS R3 13 and 15: all pass (error 0.0005–0.0006 mHa, 99.99% of the correlation recovered). The potency correction from VQE is −0.0054, −0.0069, −0.0044 and −0.0037 eV for the four pairs, identical to CASCI.
+
+**Bottom line:**
+- Potency −0.520 + (−0.02 … +0.10) = **−0.54 to −0.42 eV**, or −0.56 to −0.44 eV with ZPE. Still embrittling in every matched case.
+- ΔW_sep by H: −0.42 + (−0.02 … +0.08) = **−0.44 to −0.34 J/m²**.
+- As for segregation, the per-cluster δ is not converged with active-space size. Only the difference is small.
+
+Files: `runs/casci_results_fs.jsonl`, `runs/fs_*.chk`, `runs/vqeham_fs_*.npz`, `jobs_fs.txt`.

@@ -1,0 +1,5 @@
+WARN: Even tempered Gaussians are generated as DF auxbasis for  Fe
+WARN: HOMO -0.0367802963904292 >= LUMO -0.036319386317933
+WARN: HOMO -0.10524021664257896 > LUMO -0.10577491326831623 was found in the canonicalized orbitals.
+output file: fs_R2_noH_roks_newton_2S8.log
+RESULT {"xyz": "fs_R2_noH.xyz", "variant": "roks_newton", "spin": 8, "e_tot": -370.2752159685258, "converged": true, "e_sep": -370.2084, "bind_eV": -1.818155110519832, "s2": 20.0, "minutes": 60.9762034813563}

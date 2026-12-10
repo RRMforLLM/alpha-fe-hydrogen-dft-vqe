@@ -1,0 +1,4 @@
+WARN: Even tempered Gaussians are generated as DF auxbasis for  H Fe
+WARN: HOMO -0.0271773836481583 >= LUMO -0.0267604932373357
+output file: fs_R2_H_roks_newton_2S13.log
+RESULT {"xyz": "fs_R2_H.xyz", "variant": "roks_newton", "spin": 13, "e_tot": -370.90305273896365, "converged": true, "e_sep": -370.7078, "bind_eV": -5.31309764749662, "s2": 48.75, "minutes": 33.92499126195908}
